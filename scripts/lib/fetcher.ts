@@ -124,15 +124,24 @@ async function fetchAcrossNjtHosts(
 
   for (let index = 0; index < candidates.length; index++) {
     const candidate = candidates[index];
-    const retries = candidates.length > 1 && index < candidates.length - 1 ? 0 : maxRetries;
+    const isLast = index === candidates.length - 1;
+    // A dead host throws. Fail over immediately so the backoff stays on the
+    // host that still answers. HTTP 429/5xx is a response, so the last host
+    // keeps the full retry budget, and any earlier host yields to the next one.
+    const retries = isLast ? maxRetries : 0;
     try {
       await rateLimit();
       const result = await requestWithRetry(candidate, init, retries);
+      const transient = result.status === 429 || result.status >= 500;
+      if (transient && !isLast) {
+        console.log(`  HTTP ${result.status} for ${candidate}, trying alternate Nemzeti Jogszabálytár host...`);
+        continue;
+      }
       rememberNjtOrigin(result.url || candidate);
       return result;
     } catch (error) {
       lastError = error;
-      if (!isNetworkError(error) || index === candidates.length - 1) throw error;
+      if (!isNetworkError(error) || isLast) throw error;
       console.log(`  ${candidate} unreachable, trying alternate Nemzeti Jogszabálytár host...`);
     }
   }
