@@ -1,5 +1,5 @@
 {
-  "description": "Hatályos rendeletek könyvelői és adózási gyakorlathoz. Az njt.hu keresőjéből válogatva, csak hatályos találatok, 2026-12-14-i állapot. A törvénykorpusz ettől független marad. Új tétel: decrees tömbbe egy objektum (njt_id, citation, title, reason), majd npm run ingest:decrees.",
+  "description": "Hatályos rendeletek könyvelői, bérszámfejtői és adótanácsadói gyakorlathoz. Az njt.hu keresőjéből válogatva, csak hatályos találatok, 2026-12-14-i állapot. A skipped tömb a tudatosan kihagyott, hatályon kívül vagy rendeletként nem létező tételek. Új tétel: decrees tömbbe egy objektum, majd npm run ingest:decrees.",
   "source": "https://njt.hu",
   "live_portal": "https://njt.jog.gov.hu",
   "verified_on": "2026-12-14",
@@ -339,6 +339,490 @@
       "reason": "A globális minimumadóhoz kapcsolódó adatszolgáltatás részletes szabályai.",
       "status": "in_force",
       "in_force_from": "2026-01-01"
+    },
+    {
+      "njt_id": "2025-426-20-22",
+      "citation": "426/2025. (XII. 23.) Korm. rendelet",
+      "title": "a kötelező legkisebb munkabér (minimálbér) és a garantált bérminimum megállapításáról",
+      "reason": "A 2026. évre hatályos minimálbér és garantált bérminimum.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2026-01-01"
+    },
+    {
+      "njt_id": "2024-308-20-22",
+      "citation": "308/2024. (X. 24.) Korm. rendelet",
+      "title": "a kötelező legkisebb munkabér és a garantált bérminimum konzultációjára vonatkozó részletes szabályokról",
+      "reason": "A minimálbér és a garantált bérminimum uniós konzultációs eljárása.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2024-10-25"
+    },
+    {
+      "njt_id": "2010-39-20-22",
+      "citation": "39/2010. (II. 26.) Korm. rendelet",
+      "title": "a munkába járással kapcsolatos utazási költségtérítésről",
+      "reason": "Munkába járás és hazautazás költségtérítése.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2010-05-01"
+    },
+    {
+      "njt_id": "2015-437-20-22",
+      "citation": "437/2015. (XII. 28.) Korm. rendelet",
+      "title": "a belföldi hivatalos kiküldetést teljesítő munkavállaló költségtérítéséről",
+      "reason": "Belföldi kiküldetés napidíja és költségtérítése. A 437/2024. számú rendelet nem ez, az hatályon kívül van.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2016-01-01"
+    },
+    {
+      "njt_id": "2011-285-20-22",
+      "citation": "285/2011. (XII. 22.) Korm. rendelet",
+      "title": "a külföldi kiküldetéshez kapcsolódó elismert költségekről",
+      "reason": "Külföldi kiküldetés elismert költségei.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2012-01-01"
+    },
+    {
+      "njt_id": "2010-223-20-22",
+      "citation": "223/2010. (VII. 30.) Korm. rendelet",
+      "title": "az egyszerűsített foglalkoztatásról szóló 2010. évi LXXV. törvény végrehajtásáról",
+      "reason": "Alkalmi munka és idénymunka, az egyszerűsített foglalkoztatás végrehajtási szabályai.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2010-08-01"
+    },
+    {
+      "njt_id": "2014-320-20-22",
+      "citation": "320/2014. (XII. 13.) Korm. rendelet",
+      "title": "az állami foglalkoztatási szerv, a munkavédelmi és munkaügyi hatóság kijelöléséről, valamint e szervek hatósági eljárásáról",
+      "reason": "Munkaügyi és munkavédelmi hatóság kijelölése, foglalkoztatás-felügyelet.",
+      "status": "in_force",
+      "category": "munkajog"
+    },
+    {
+      "njt_id": "2022-535-20-22",
+      "citation": "535/2022. (XII. 21.) Korm. rendelet",
+      "title": "az apasági szabadság igénybevételéről és az azzal összefüggő költségek megtérítéséről",
+      "reason": "Apasági szabadság és a munkáltatói költség megtérítése.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2023-01-01"
+    },
+    {
+      "njt_id": "2022-127-20-22",
+      "citation": "127/2022. (III. 30.) Korm. rendelet",
+      "title": "az iskolaszövetkezetek, a közérdekű nyugdíjas szövetkezetek és a kisgyermekkel otthon lévők szövetkezetei számára fizetendő minimális szolgáltatási díjról",
+      "reason": "Iskolaszövetkezeti, nyugdíjas-szövetkezeti és kisgyermekes szövetkezeti minimális szolgáltatási díj.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2022-04-02"
+    },
+    {
+      "njt_id": "2023-259-20-22",
+      "citation": "259/2023. (VI. 28.) Korm. rendelet",
+      "title": "az iskolaszövetkezet oktatási, képzési és rekreációs célt szolgáló közösségi alapja felhasználásának általános szabályairól",
+      "reason": "Iskolaszövetkezeti közösségi alap könyvelése és felhasználása.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2023-07-02"
+    },
+    {
+      "njt_id": "2013-445-20-22",
+      "citation": "445/2013. (XI. 28.) Korm. rendelet",
+      "title": "a harmadik országbeli állampolgárok magyarországi foglalkoztatásának nem összevont kérelmezési eljárás alapján történő engedélyezéséről",
+      "reason": "Harmadik országbeli munkavállaló foglalkoztatási engedélye.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2014-01-01"
+    },
+    {
+      "njt_id": "2010-375-20-22",
+      "citation": "375/2010. (XII. 31.) Korm. rendelet",
+      "title": "a közfoglalkoztatáshoz nyújtható támogatásokról",
+      "reason": "Közfoglalkoztatási támogatások.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2011-01-01"
+    },
+    {
+      "njt_id": "2020-12-20-22",
+      "citation": "12/2020. (II. 7.) Korm. rendelet",
+      "title": "a szakképzésről szóló törvény végrehajtásáról",
+      "reason": "Szakképzési munkaszerződés és a szakképzés végrehajtása.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2020-02-15"
+    },
+    {
+      "njt_id": "2013-256-20-22",
+      "citation": "256/2013. (VII. 5.) Korm. rendelet",
+      "title": "egyes egészségügyi dolgozók és egészségügyben dolgozók illetmény- vagy bérnövelésének, valamint az ahhoz kapcsolódó támogatás igénybevételének részletes szabályairól",
+      "reason": "Egészségügyi bérkiegészítés és a kapcsolódó támogatás elszámolása.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2013-07-15"
+    },
+    {
+      "njt_id": "2018-76-20-22",
+      "citation": "76/2018. (IV. 20.) Korm. rendelet",
+      "title": "a Széchenyi Pihenő Kártya kibocsátásának és felhasználásának szabályairól",
+      "reason": "SZÉP-kártya, béren kívüli juttatás.",
+      "status": "in_force",
+      "category": "munkajog",
+      "in_force_from": "2018-05-20"
+    },
+    {
+      "njt_id": "1993-5-20-39",
+      "citation": "5/1993. (XII. 26.) MüM rendelet",
+      "title": "a munkavédelemről szóló 1993. évi XCIII. törvény egyes rendelkezéseinek végrehajtásáról",
+      "reason": "A munkavédelmi törvény végrehajtási rendelete.",
+      "status": "in_force",
+      "category": "munkavedelem",
+      "in_force_from": "1994-01-01"
+    },
+    {
+      "njt_id": "2002-3-20-85",
+      "citation": "3/2002. (II. 8.) SZCSM–EüM együttes rendelet",
+      "title": "a munkahelyek munkavédelmi követelményeinek minimális szintjéről",
+      "reason": "Munkahelyek minimális munkavédelmi követelményei.",
+      "status": "in_force",
+      "category": "munkavedelem"
+    },
+    {
+      "njt_id": "1998-33-20-3D",
+      "citation": "33/1998. (VI. 24.) NM rendelet",
+      "title": "a munkaköri, szakmai, illetve személyi higiénés alkalmasság orvosi vizsgálatáról és véleményezéséről",
+      "reason": "Alkalmassági vizsgálat, amely a pótszabadság és az alkalmasság elbírálásához kell.",
+      "status": "in_force",
+      "category": "munkavedelem"
+    },
+    {
+      "njt_id": "1999-65-20-0B",
+      "citation": "65/1999. (XII. 22.) EüM rendelet",
+      "title": "a munkavállalók munkahelyen történő egyéni védőeszköz használatának minimális biztonsági és egészségvédelmi követelményeiről",
+      "reason": "Egyéni védőeszköz minimális követelményei.",
+      "status": "in_force",
+      "category": "munkavedelem"
+    },
+    {
+      "njt_id": "1995-89-20-22",
+      "citation": "89/1995. (VII. 14.) Korm. rendelet",
+      "title": "a foglalkozás-egészségügyi szolgálatról",
+      "reason": "Foglalkozás-egészségügyi szolgálat működése.",
+      "status": "in_force",
+      "category": "munkavedelem",
+      "in_force_from": "1995-07-22"
+    },
+    {
+      "njt_id": "1995-27-20-3D",
+      "citation": "27/1995. (VII. 25.) NM rendelet",
+      "title": "a foglalkozás-egészségügyi szolgáltatásról",
+      "reason": "Foglalkozás-egészségügyi szolgáltatás szakmai szabályai.",
+      "status": "in_force",
+      "category": "munkavedelem",
+      "in_force_from": "1995-08-02"
+    },
+    {
+      "njt_id": "2016-10-20-2X",
+      "citation": "10/2016. (IV. 5.) NGM rendelet",
+      "title": "a munkaeszközök és használatuk biztonsági és egészségügyi követelményeinek minimális szintjéről",
+      "reason": "Munkaeszközök biztonsági minimuma. A korábbi 14/2004. FMM rendelet hatályon kívül van.",
+      "status": "in_force",
+      "category": "munkavedelem",
+      "in_force_from": "2016-05-05"
+    },
+    {
+      "njt_id": "1999-61-20-0B",
+      "citation": "61/1999. (XII. 1.) EüM rendelet",
+      "title": "a biológiai tényezők hatásának kitett munkavállalók egészségének védelméről",
+      "reason": "Biológiai kóroki tényezők, foglalkozási pótlék és alkalmasság.",
+      "status": "in_force",
+      "category": "munkavedelem",
+      "in_force_from": "2000-04-01"
+    },
+    {
+      "njt_id": "2005-66-20-0B",
+      "citation": "66/2005. (XII. 22.) EüM rendelet",
+      "title": "a munkavállalókat érő zajexpozícióra vonatkozó minimális egészségi és biztonsági követelményekről",
+      "reason": "Zajexpozíció, amely pótszabadság és védőeszköz alapja lehet.",
+      "status": "in_force",
+      "category": "munkavedelem",
+      "in_force_from": "2006-02-15"
+    },
+    {
+      "njt_id": "2005-22-20-0B",
+      "citation": "22/2005. (VI. 24.) EüM rendelet",
+      "title": "a rezgésexpozíciónak kitett munkavállalókra vonatkozó minimális egészségi és munkabiztonsági követelményekről",
+      "reason": "Rezgéses munkakör egészségi követelményei.",
+      "status": "in_force",
+      "category": "munkavedelem",
+      "in_force_from": "2005-07-01"
+    },
+    {
+      "njt_id": "1998-25-20-0B",
+      "citation": "25/1998. (XII. 27.) EüM rendelet",
+      "title": "az elsősorban hátsérülések kockázatával járó kézi tehermozgatás minimális egészségi és biztonsági követelményeiről",
+      "reason": "Kézi tehermozgatás minimális követelményei.",
+      "status": "in_force",
+      "category": "munkavedelem",
+      "in_force_from": "1999-02-25"
+    },
+    {
+      "njt_id": "1997-217-20-22",
+      "citation": "217/1997. (XII. 1.) Korm. rendelet",
+      "title": "a kötelező egészségbiztosítás ellátásairól szóló 1997. évi LXXXIII. törvény végrehajtásáról",
+      "reason": "Táppénz, CSED, GYED és a többi pénzbeli egészségbiztosítási ellátás végrehajtása.",
+      "status": "in_force",
+      "category": "tb",
+      "in_force_from": "1998-01-01"
+    },
+    {
+      "njt_id": "1997-168-20-22",
+      "citation": "168/1997. (X. 6.) Korm. rendelet",
+      "title": "a társadalombiztosítási nyugellátásról szóló 1997. évi LXXXI. törvény végrehajtásáról",
+      "reason": "Nyugdíj végrehajtási szabályok, nyugdíjas foglalkoztatás mellett is.",
+      "status": "in_force",
+      "category": "tb"
+    },
+    {
+      "njt_id": "1998-223-20-22",
+      "citation": "223/1998. (XII. 30.) Korm. rendelet",
+      "title": "a családok támogatásáról szóló 1998. évi LXXXIV. törvény végrehajtásáról",
+      "reason": "Családi pótlék és a családtámogatások végrehajtása.",
+      "status": "in_force",
+      "category": "tb",
+      "in_force_from": "1999-01-01"
+    },
+    {
+      "njt_id": "2012-327-20-22",
+      "citation": "327/2012. (XI. 16.) Korm. rendelet",
+      "title": "a megváltozott munkaképességű munkavállalókat foglalkoztató munkáltatók akkreditációjáról, valamint a megváltozott munkaképességű munkavállalók foglalkoztatásához nyújtható költségvetési támogatásokról",
+      "reason": "Megváltozott munkaképességű munkavállalók akkreditált foglalkoztatása és támogatása, a rehabilitációs hozzájárulás melletti munkáltatói oldal.",
+      "status": "in_force",
+      "category": "tb"
+    },
+    {
+      "njt_id": "2011-327-20-22",
+      "citation": "327/2011. (XII. 29.) Korm. rendelet",
+      "title": "a megváltozott munkaképességű személyek ellátásaival kapcsolatos eljárási szabályokról",
+      "reason": "Megváltozott munkaképességű személyek ellátásainak eljárása.",
+      "status": "in_force",
+      "category": "tb"
+    },
+    {
+      "njt_id": "1997-268-20-22",
+      "citation": "268/1997. (XII. 22.) Korm. rendelet",
+      "title": "az önkéntes kölcsönös egészség- és önsegélyező pénztárak egyes gazdálkodási szabályairól",
+      "reason": "Egészség- és önsegélyező pénztári cafeteria-juttatás gazdálkodási szabályai.",
+      "status": "in_force",
+      "category": "tb",
+      "in_force_from": "1998-01-01"
+    },
+    {
+      "njt_id": "1992-60-20-22",
+      "citation": "60/1992. (IV. 1.) Korm. rendelet",
+      "title": "a közúti gépjárművek, az egyes mezőgazdasági, erdészeti és halászati erőgépek üzemanyag- és kenőanyag-fogyasztásának igazolás nélkül elszámolható mértékéről",
+      "reason": "Üzemanyag-norma és a kilométer-elszámolás igazolás nélküli mértéke.",
+      "status": "in_force",
+      "category": "ber_ado"
+    },
+    {
+      "njt_id": "2017-388-20-22",
+      "citation": "388/2017. (XII. 13.) Korm. rendelet",
+      "title": "az Országos Statisztikai Adatfelvételi Program kötelező adatszolgáltatásairól",
+      "reason": "KSH kötelező statisztikai adatszolgáltatás.",
+      "status": "in_force",
+      "category": "ber_ado"
+    },
+    {
+      "njt_id": "2017-469-20-22",
+      "citation": "469/2017. (XII. 28.) Korm. rendelet",
+      "title": "az eljárási költségekről, az iratbetekintéssel összefüggő költségtérítésről, a költségek megfizetéséről, valamint a költségmentességről",
+      "reason": "Adó- és hatósági eljárási költségek, költségmentesség.",
+      "status": "in_force",
+      "category": "ber_ado",
+      "in_force_from": "2018-01-01"
+    },
+    {
+      "njt_id": "2006-21-20-06",
+      "citation": "21/2006. (V. 18.) IM rendelet",
+      "title": "a cégbejegyzési eljárás és a cégnyilvántartás egyes kérdéseiről",
+      "reason": "Cégbejegyzés és cégnyilvántartás.",
+      "status": "in_force",
+      "category": "ceg_admin",
+      "in_force_from": "2006-07-01"
+    },
+    {
+      "njt_id": "2006-24-20-06",
+      "citation": "24/2006. (V. 18.) IM rendelet",
+      "title": "az elektronikus cégbejegyzési eljárás és cégnyilvántartás egyes kérdéseiről",
+      "reason": "Elektronikus cégeljárás.",
+      "status": "in_force",
+      "category": "ceg_admin",
+      "in_force_from": "2006-07-01"
+    },
+    {
+      "njt_id": "2006-22-20-06",
+      "citation": "22/2006. (V. 18.) IM rendelet",
+      "title": "a Cégközlönyben megjelenő közlemények közzétételéről és költségtérítéséről",
+      "reason": "Cégközlöny közzététel és költségtérítés, a beszámoló-közzététel mellett.",
+      "status": "in_force",
+      "category": "ceg_admin"
+    },
+    {
+      "njt_id": "2024-320-20-22",
+      "citation": "320/2024. (XI. 6.) Korm. rendelet",
+      "title": "a digitális állam megvalósításához kapcsolódó egyes szervezetek kijelöléséről",
+      "reason": "Digitális állam és az elektronikus ügyintézés szervezetei. A 451/2016. Korm. rendelet hatályon kívül van.",
+      "status": "in_force",
+      "category": "ceg_admin",
+      "in_force_from": "2024-11-07"
+    },
+    {
+      "njt_id": "2021-2-20-53",
+      "citation": "2/2021. (II. 2.) PM rendelet",
+      "title": "a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló jogszabályok hatálya alá tartozó egyes nem pénzügyi szolgáltatók részére",
+      "reason": "Könyvelőkre, adótanácsadókra és más nem pénzügyi szolgáltatókra vonatkozó pénzmosási szabályok.",
+      "status": "in_force",
+      "category": "pmt",
+      "in_force_from": "2021-03-19"
+    },
+    {
+      "njt_id": "2017-21-20-2X",
+      "citation": "21/2017. (VIII. 3.) NGM rendelet",
+      "title": "a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló 2017. évi LIII. törvény, valamint az Európai Unió és az ENSZ Biztonsági Tanácsa által elrendelt pénzügyi és vagyoni korlátozó intézkedések végrehajtásáról",
+      "reason": "Pmt. és a pénzügyi szankciók NGM végrehajtási rendelete.",
+      "status": "in_force",
+      "category": "pmt",
+      "in_force_from": "2017-08-04"
+    },
+    {
+      "njt_id": "2017-33-20-2X",
+      "citation": "33/2017. (X. 26.) NGM rendelet",
+      "title": "a nemesfémmel vagy az ezekből készült tárgyakkal kereskedő és az árukereskedő szolgáltatók részére a pénzmosás és a terrorizmus finanszírozása megelőzéséről",
+      "reason": "Árukereskedő ügyfelek pénzmosás-megelőzési kötelezettsége.",
+      "status": "in_force",
+      "category": "pmt",
+      "in_force_from": "2017-10-29"
+    },
+    {
+      "njt_id": "2025-14-20-2C",
+      "citation": "14/2025. (VI. 16.) MNB rendelet",
+      "title": "a Magyar Nemzeti Bank által felügyelt szolgáltatóknak a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló törvényben foglalt egyes kötelezettségei végrehajtásának részletszabályairól",
+      "reason": "MNB által felügyelt szolgáltatók pénzmosási kötelezettségei. A 26/2020. és a 19/2017. MNB rendelet hatályon kívül van.",
+      "status": "in_force",
+      "category": "pmt",
+      "in_force_from": "2025-07-01"
+    },
+    {
+      "njt_id": "2024-29-20-2C",
+      "citation": "29/2024. (VI. 24.) MNB rendelet",
+      "title": "a Magyar Nemzeti Bank által felügyelt szolgáltatók által alkalmazott auditált elektronikus hírközlő eszköz és az elektronikus ügyfél-átvilágítás minimumkövetelményei",
+      "reason": "Elektronikus ügyfél-átvilágítás az MNB által felügyelt szolgáltatóknál.",
+      "status": "in_force",
+      "category": "pmt",
+      "in_force_from": "2024-07-01"
+    },
+    {
+      "njt_id": "1999-50-20-0B",
+      "citation": "50/1999. (XI. 3.) EüM rendelet",
+      "title": "a képernyő előtti munkavégzés minimális egészségügyi és biztonsági követelményeiről",
+      "reason": "Képernyős munkavégzés, szemvizsgálat és szünet, irodai és könyvelői munkakörben.",
+      "status": "in_force",
+      "category": "munkavedelem"
+    },
+    {
+      "njt_id": "2002-4-20-85",
+      "citation": "4/2002. (II. 20.) SZCSM–EüM együttes rendelet",
+      "title": "az építési munkahelyeken és az építési folyamatok során megvalósítandó minimális munkavédelmi követelményekről",
+      "reason": "Építési munkahelyek munkavédelmi minimuma, építőipari bérszámfejtés mellett.",
+      "status": "in_force",
+      "category": "munkavedelem"
+    }
+  ],
+  "skipped": [
+    {
+      "citation": "195/1997. (XI. 5.) Korm. rendelet",
+      "njt_id": "1997-195-20-22",
+      "why": "Hatályon kívül. A társadalombiztosítási jogállás szabályai a 2019. évi CXXII. törvényben vannak, külön hatályos végrehajtási kormányrendeletet a kereső nem adott."
+    },
+    {
+      "citation": "451/2016. (XII. 19.) Korm. rendelet",
+      "njt_id": "2016-451-20-22",
+      "why": "Hatályon kívül. Az elektronikus ügyintézés részletszabályairól szóló rendeletet a digitális állam szabályai váltották."
+    },
+    {
+      "citation": "437/2024. (XII. 23.) Korm. rendelet",
+      "njt_id": "2024-437-20-22",
+      "why": "Nem a kiküldetési napidíj. A babaváró támogatást módosította, és hatályon kívül van. A belföldi kiküldetés hatályos rendelete a 437/2015. Korm. rendelet."
+    },
+    {
+      "citation": "278/2005. (XII. 20.) Korm. rendelet",
+      "njt_id": "2005-278-20-22",
+      "why": "Hatályon kívül. A belföldi kiküldetés költségtérítését a 437/2015. Korm. rendelet váltotta."
+    },
+    {
+      "citation": "487/2020. (XI. 11.) Korm. rendelet",
+      "njt_id": "2020-487-20-22",
+      "why": "Hatályon kívül. A veszélyhelyzeti távmunkarendelet. Önálló hatályos távmunka-rendelet nincs, a szabály a Munka Törvénykönyvében van."
+    },
+    {
+      "citation": "55/2011. (IV. 12.) Korm. rendelet",
+      "njt_id": "2011-55-20-22",
+      "why": "Hatályon kívül. A SZÉP-kártya hatályos rendelete a 76/2018. Korm. rendelet."
+    },
+    {
+      "citation": "703/2021. (XII. 15.) Korm. rendelet",
+      "njt_id": "2021-703-20-22",
+      "why": "Hatályon kívül. Korábbi minimálbér-rendelet. A hatályos a 426/2025. Korm. rendelet."
+    },
+    {
+      "citation": "14/2004. (IV. 19.) FMM rendelet",
+      "njt_id": "2004-14-20-SY",
+      "why": "Hatályon kívül. A munkaeszközök hatályos rendelete a 10/2016. NGM rendelet."
+    },
+    {
+      "citation": "26/2000. (IX. 30.) EüM rendelet",
+      "njt_id": "2000-26-20-0B",
+      "why": "Hatályon kívül 2024-től. A foglalkozási rákkeltő anyagokról szólt."
+    },
+    {
+      "citation": "26/2020. (VIII. 25.) MNB rendelet",
+      "njt_id": "2020-26-20-2C",
+      "why": "Hatályon kívül. Az MNB pénzmosási végrehajtási rendelete helyett a 14/2025. MNB rendelet hatályos."
+    },
+    {
+      "citation": "19/2017. (VII. 19.) MNB rendelet",
+      "njt_id": "2017-19-20-2C",
+      "why": "Hatályon kívül. Korábbi MNB pénzmosási végrehajtási rendelet."
+    },
+    {
+      "citation": "KATA és KIVA végrehajtási rendelet",
+      "njt_id": null,
+      "why": "Nincs külön hatályos végrehajtási rendelet ilyen tárggyal. A szabály a 2012. évi CXLVII. törvényben van."
+    },
+    {
+      "citation": "cégautóadó végrehajtási rendelet",
+      "njt_id": null,
+      "why": "Nincs külön hatályos rendelet ilyen címmel. A szabály a gépjárműadóról szóló törvényben van."
+    },
+    {
+      "citation": "munkaidő-nyilvántartás külön rendelete",
+      "njt_id": null,
+      "why": "Nincs külön hatályos rendelet. A nyilvántartás szabálya a Munka Törvénykönyvében van."
+    },
+    {
+      "citation": "08-as és 58-as bevallás külön rendelete",
+      "njt_id": null,
+      "why": "Nincs állandó, hatályos formanyomtatvány-rendelet. A bevallás szabálya az Art.-ban és az adóügyi nyomtatványok aktuális rendjében van."
+    },
+    {
+      "citation": "rehabilitációs hozzájárulás külön rendelete",
+      "njt_id": null,
+      "why": "A mérték törvényben van. A foglalkoztatói oldal hatályos rendelete a 327/2012. Korm. rendelet."
     }
   ]
 }

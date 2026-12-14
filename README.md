@@ -146,13 +146,13 @@ Felhasználó kérdése
 
 A törvénykorpusz mellett a seed tartalmaz egy válogatott, hatályos **rendelet** készletet könyvelőknek és adógyakorlatnak. A lista a `data/decrees-accounting.json` fájlban van: `njt_id`, hivatkozás, cím és indoklás. Az njt.hu (élő felület: njt.jog.gov.hu) 2026-12-14-i hatályos állapota a forrás.
 
-A készlet többek között a számláról és a nyugtáról szóló 23/2014. NGM rendeletet, az online pénztárgép és az e-pénztárgép szabályait, az Art. és az Air. végrehajtási rendeletét (465/2017. Korm. rendelet), az EKÁER-t, a transzferár-nyilvántartást, a sajátos számviteli kormányrendeleteket (egyéb szervezetek, mikrogazdálkodó, államháztartás, pénzügyi szektor, felszámolás és végelszámolás), a könyvviteli szolgáltatók nyilvántartását és a mérlegképes könyvelői képzést, valamint a globális minimumadó rendeleteit fogja át.
+A készlet a számviteli és adózási rendeletek mellett a bérszámfejtés napi anyagát is tartalmazza: a 2026. évi minimálbér és garantált bérminimum (426/2025. Korm. rendelet), a munkába járás (39/2010. Korm. rendelet), a belföldi kiküldetés (437/2015. Korm. rendelet, nem a hatályon kívül helyezett 437/2024.), a külföldi kiküldetés elismert költségei, az egyszerűsített foglalkoztatás, a szakképzési munkaszerződés, a SZÉP-kártya, az apasági szabadság, a munkavédelem és a foglalkozás-egészségügy alapjai, az Ebtv. és a nyugdíjtörvény végrehajtása (táppénz, CSED, GYED), a családtámogatás, az üzemanyag-norma (60/1992. Korm. rendelet), a cégeljárás, a kötelező statisztika, valamint a könyvelőkre vonatkozó pénzmosási szabályok.
 
-Ami szándékosan kimaradt:
+A `skipped` tömb a `data/decrees-accounting.json` fájlban sorolja, mit néztünk meg és miért nem került be. Röviden:
 
-- Az ÁFA, az SZJA, a TAO, a KIVA, a KATA, a szociális hozzájárulási adó és a helyi adó általános szabályai törvényben vannak, azok a törvénykorpusz részei.
-- Az IFRS egyedi beszámolási célú alkalmazása kormányhatározat (1387/2015. és 1639/2014. Korm. határozat), nem rendelet. A konszolidált beszámoló szabályai a számviteli törvényben és az ágazati kormányrendeletekben vannak.
-- Hatályon kívül: a 13/1991. PM rendelet (helyi adónyilvántartás) és a 24/1995. PM rendelet (korábbi számlarendelet).
+- Hatályon kívül a 195/1997. Korm. rendelet (régi Tbj. végrehajtás), a 451/2016. Korm. rendelet (elektronikus ügyintézés részletszabályai), a 487/2020. Korm. rendelet (veszélyhelyzeti távmunka), a 278/2005. Korm. rendelet és a 437/2024. Korm. rendelet. A belföldi kiküldetés hatályos száma 437/2015.
+- Nincs külön hatályos végrehajtási rendelet a KATA-ra, a KIVA-ra, a cégautóadóra, a munkaidő-nyilvántartásra, a rehabilitációs hozzájárulás mértékére, valamint a 08-as és az 58-as bevallás formájára. Ezek szabálya törvényben van, vagy egy már bent lévő rendeletben (217/1997., 327/2012., 60/1992.).
+- Az ÁFA, az SZJA, a TAO és a helyi adó általános szabályai továbbra is törvények. Az IFRS egyedi alkalmazása kormányhatározat (1387/2015. és 1639/2014.), nem rendelet.
 
 Új rendelet felvétele: egy objektum a `decrees` tömbbe, majd
 
