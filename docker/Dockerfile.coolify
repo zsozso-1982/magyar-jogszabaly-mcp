@@ -1,5 +1,8 @@
+Kész a védelem, és teszteltem is. Kulcs nélkül és rossz kulccsal 401-et ad, a jó kulccsal működik. Közben találtam egy hibát az előző Dockerfile-omban: azzal rossz helyre került volna a lefordított szerver, és nem indult volna el. **Cseréld le a `docker/Dockerfile.coolify` tartalmát erre:**
+
+```dockerfile
 # Magyar jogszabály MCP – Coolify-hoz javított Dockerfile
-# Build közben felépíti a valódi adatbázist a data/seed-ből.
+# Build közben felépíti a valódi adatbázist, és API-kulcsos védelmet ad (MCP_API_KEY).
 
 # ── 1. Build: kód + adatbázis ──
 FROM node:20-bookworm-slim AS builder
@@ -10,9 +13,13 @@ COPY package*.json ./
 RUN npm ci --ignore-scripts && npm rebuild better-sqlite3
 COPY tsconfig.json ./
 COPY src ./src
+# API-kulcs: ha MCP_API_KEY be van állítva, csak "Authorization: Bearer <kulcs>" fogadható el
+RUN sed -i 's|^function validateBearerToken(req: IncomingMessage): boolean {|&\n  const apiKey = process.env.MCP_API_KEY;\n  if (apiKey) return req.headers.authorization === `Bearer ${apiKey}`;|' src/http-server.ts \
+ && grep -q "MCP_API_KEY" src/http-server.ts
+RUN npm run build
 COPY scripts ./scripts
 COPY data ./data
-RUN npm run build && npm run build:db
+RUN npm run build:db
 
 # ── 2. Futtatás ──
 FROM node:20-bookworm-slim
@@ -31,3 +38,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD node -e "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "dist/http-server.js"]
+```
