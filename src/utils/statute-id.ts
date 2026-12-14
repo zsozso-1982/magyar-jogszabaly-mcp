@@ -77,6 +77,25 @@ export function parseDecreeCitation(input: string): DecreeCitationParts | null {
   };
 }
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * The decree number must start the citation. A leading wildcard would make
+ * 8/2025 match 38/2025.
+ */
+function startsWithDecreeNumber(text: string, number: string, year: string): boolean {
+  return new RegExp(`^${number}/${year}\\.`, 'i').test(text.trim());
+}
+
+function issuerPrecedesRendelet(text: string, issuer: string): boolean {
+  return new RegExp(
+    `(?:^|[^\\p{L}\\p{N}])${escapeRegExp(issuer)}\\.?\\s+(?:együttes\\s+)?rendelet`,
+    'iu',
+  ).test(text);
+}
+
 function resolveDecreeCitation(
   db: InstanceType<typeof Database>,
   input: string,
@@ -84,17 +103,30 @@ function resolveDecreeCitation(
   const parsed = parseDecreeCitation(input);
   if (!parsed) return null;
 
-  const numberYear = `%${parsed.number}/${parsed.year}.%`;
-  const issuer = `%${parsed.issuer}%rendelet%`;
-  const row = db.prepare(
-    `SELECT id FROM legal_documents
+  const numberYear = `${parsed.number}/${parsed.year}.%`;
+  const issuer = `%${parsed.issuer}%`;
+  const rows = db.prepare(
+    `SELECT id, title, short_name FROM legal_documents
      WHERE type = 'decree'
        AND (LOWER(short_name) LIKE LOWER(?) OR LOWER(title) LIKE LOWER(?))
-       AND (LOWER(short_name) LIKE LOWER(?) OR LOWER(title) LIKE LOWER(?))
-     LIMIT 1`,
-  ).get(numberYear, numberYear, issuer, issuer) as { id: string } | undefined;
+       AND (LOWER(short_name) LIKE LOWER(?) OR LOWER(title) LIKE LOWER(?))`,
+  ).all(numberYear, numberYear, issuer, issuer) as { id: string; title: string; short_name: string | null }[];
 
-  return row?.id ?? null;
+  const ranked = rows
+    .map(row => {
+      const head = row.short_name ?? row.title;
+      const haystack = `${row.short_name ?? ''} ${row.title}`;
+      if (!startsWithDecreeNumber(head, parsed.number, parsed.year) && !startsWithDecreeNumber(row.title, parsed.number, parsed.year)) {
+        return { id: row.id, score: 0 };
+      }
+      let score = 1;
+      if (issuerPrecedesRendelet(haystack, parsed.issuer)) score += 2;
+      return { id: row.id, score };
+    })
+    .filter(row => row.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  return ranked[0]?.id ?? null;
 }
 
 /**

@@ -126,6 +126,31 @@ describe('resolveDocumentId', () => {
     expect(resolveDocumentId(db, 'hu-decree-2014-23-20-2x')).toBe('hu-decree-2014-23-20-2x');
     expect(resolveDocumentId(db, '2012. évi I. törvény')).toBeNull();
   });
+
+  it('does not resolve 8/2025 to 38/2025', () => {
+    const db = trackDb(createTestDb());
+    const insert = db.prepare(`
+      INSERT INTO legal_documents (
+        id, type, title, title_en, short_name, status, issued_date, in_force_date, url, description
+      ) VALUES (?, 'decree', ?, NULL, ?, 'in_force', '2025-01-01', '2025-01-01', ?, 'adó')
+    `);
+    insert.run(
+      'hu-decree-2025-38-20-2x',
+      '38/2025. (XII. 19.) NGM rendelet a globális minimum-adószintet biztosító kiegészítő adók megállapításával kapcsolatos adómentességek részletes szabályairól',
+      '38/2025. (XII. 19.) NGM rendelet',
+      'https://njt.hu/jogszabaly/2025-38-20-2X',
+    );
+    insert.run(
+      'hu-decree-2025-8-20-2x',
+      '8/2025. (III. 31.) NGM rendelet az e-pénztárgépek forgalmazásáról, üzemeltetéséről, valamint az e-pénztárgépek és az e-nyugta kiállításának követelményeiről',
+      '8/2025. (III. 31.) NGM rendelet',
+      'https://njt.hu/jogszabaly/2025-8-20-2X',
+    );
+
+    expect(resolveDocumentId(db, '8/2025. (III. 31.) NGM rendelet')).toBe('hu-decree-2025-8-20-2x');
+    expect(resolveDocumentId(db, '8/2025. (III. 31.) NGM rendelet 10. §')).toBe('hu-decree-2025-8-20-2x');
+    expect(resolveDocumentId(db, '38/2025. (XII. 19.) NGM rendelet')).toBe('hu-decree-2025-38-20-2x');
+  });
 });
 
 describe('capabilities', () => {
