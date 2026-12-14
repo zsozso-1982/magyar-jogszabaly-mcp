@@ -1,5 +1,3 @@
-Kész a védelem, és teszteltem is. Kulcs nélkül és rossz kulccsal 401-et ad, a jó kulccsal működik. Közben találtam egy hibát az előző Dockerfile-omban: azzal rossz helyre került volna a lefordított szerver, és nem indult volna el. **Cseréld le a `docker/Dockerfile.coolify` tartalmát erre:**
-
 ```dockerfile
 # Magyar jogszabály MCP – Coolify-hoz javított Dockerfile
 # Build közben felépíti a valódi adatbázist, és API-kulcsos védelmet ad (MCP_API_KEY).
