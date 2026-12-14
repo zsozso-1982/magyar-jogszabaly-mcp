@@ -41,6 +41,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "ingest": "node --import tsx scripts/ingest.ts",
+    "ingest:decrees": "node --import tsx scripts/ingest.ts --decrees",
     "ingest:discover": "node --import tsx scripts/ingest.ts --full --discover-only --page-size 50",
     "ingest:full": "node --import tsx scripts/ingest.ts --full --resume --page-size 50",
     "ingest:full:inforce": "node --import tsx scripts/ingest.ts --full --in-force-only --resume --page-size 50",

@@ -41,8 +41,10 @@ export async function validateEUCompliance(
   }
 
   const doc = db.prepare(
-    'SELECT id, title, status FROM legal_documents WHERE id = ?'
-  ).get(resolvedId) as { id: string; title: string; status: string };
+    'SELECT id, title, status, type FROM legal_documents WHERE id = ?'
+  ).get(resolvedId) as { id: string; title: string; status: string; type?: string };
+
+  const documentKind = doc.type === 'decree' ? 'decree' : 'statute';
 
   const warnings: string[] = [];
   const recommendations: string[] = [];
@@ -82,14 +84,14 @@ export async function validateEUCompliance(
         compliance_status: 'not_applicable',
         eu_references_found: 0,
         warnings: [],
-        recommendations: ['No EU cross-references found for this Hungarian statute. Hungary is an EU Member State; EU references indicate transposition obligations.'],
+        recommendations: [`No EU cross-references found for this Hungarian ${documentKind}. Hungary is an EU Member State; EU references indicate transposition obligations.`],
       },
       _metadata: generateResponseMetadata(db),
     };
   }
 
   if (doc.status === 'repealed') {
-    warnings.push('This statute has been repealed.');
+    warnings.push(`This ${documentKind} has been repealed.`);
     recommendations.push('Check for replacement legislation.');
   }
 

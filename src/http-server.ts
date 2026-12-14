@@ -473,7 +473,7 @@ async function main() {
           res.end(JSON.stringify({
             name: SERVER_NAME,
             version: SERVER_VERSION,
-            description: 'Full-text search across 4,300+ Hungarian statutes and 130,000+ provisions from Nemzeti Jogszabálytár (njt.hu). Updated daily.',
+            description: 'Full-text search across 4,300+ Hungarian statutes and 130,000+ provisions from Nemzeti Jogszabálytár (njt.hu), plus a curated set of accounting and tax decrees. Updated daily.',
             protocol: 'mcp',
             transport: 'streamable-http',
           }));
@@ -508,7 +508,7 @@ async function main() {
             name: SERVER_NAME,
             version: SERVER_VERSION,
             displayName: 'Hungarian Law MCP',
-            description: 'Full-text search across 4,300+ Hungarian statutes and 130,000+ provisions. Covers the full corpus from Nemzeti Jogszabálytár (njt.hu) including Ptk., Infotv., Mt., Btk., and EU cross-references. Updated daily.',
+            description: 'Full-text search across 4,300+ Hungarian statutes and 130,000+ provisions. Covers the full corpus from Nemzeti Jogszabálytár (njt.hu) including Ptk., Infotv., Mt., Btk., EU cross-references, and a curated set of accounting and tax decrees. Updated daily.',
             homepage: 'https://github.com/Ansvar-Systems/Hungarian-law-mcp',
             icon: 'https://law.49-13-169-95.nip.io/icon.png',
             keywords: ['hungarian-law', 'legislation', 'legal', 'mcp', 'gdpr', 'data-protection', 'cybersecurity', 'compliance', 'ptk', 'infotv'],

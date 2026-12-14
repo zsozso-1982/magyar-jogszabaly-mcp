@@ -1,0 +1,344 @@
+{
+  "description": "Hatályos rendeletek könyvelői és adózási gyakorlathoz. Az njt.hu keresőjéből válogatva, csak hatályos találatok, 2026-12-14-i állapot. A törvénykorpusz ettől független marad. Új tétel: decrees tömbbe egy objektum (njt_id, citation, title, reason), majd npm run ingest:decrees.",
+  "source": "https://njt.hu",
+  "live_portal": "https://njt.jog.gov.hu",
+  "verified_on": "2026-12-14",
+  "decrees": [
+    {
+      "njt_id": "2002-93-20-22",
+      "citation": "93/2002. (V. 5.) Korm. rendelet",
+      "title": "a könyvviteli szolgáltatást végzők nyilvántartásba vételéről",
+      "reason": "A könyvviteli szolgáltatást végzők nyilvántartásba vétele, a szakterületi megjelölés és a kötelező továbbképzés kormányrendeleti kerete.",
+      "status": "in_force",
+      "in_force_from": "2002-06-04"
+    },
+    {
+      "njt_id": "2023-607-20-22",
+      "citation": "607/2023. (XII. 22.) Korm. rendelet",
+      "title": "a mérlegképes könyvelői, az adótanácsadói és az okleveles adószakértői szabályozott szakmák hatósági képzéséről és vizsgáztatásáról",
+      "reason": "Mérlegképes könyvelői, adótanácsadói és okleveles adószakértői hatósági képzés és vizsgáztatás.",
+      "status": "in_force",
+      "in_force_from": "2024-01-01"
+    },
+    {
+      "njt_id": "2018-17-20-53",
+      "citation": "17/2018. (XII. 20.) PM rendelet",
+      "title": "a könyvviteli szolgáltatást végzők, az adótanácsadók, az adószakértők és az okleveles adószakértők nyilvántartásba vételével és továbbképzésével összefüggő eljárásokért fizetendő igazgatási szolgáltatási díjról",
+      "reason": "A könyvelői, adótanácsadói és adószakértői nyilvántartási és továbbképzési eljárások igazgatási szolgáltatási díja.",
+      "status": "in_force",
+      "in_force_from": "2019-01-01"
+    },
+    {
+      "njt_id": "2012-398-20-22",
+      "citation": "398/2012. (XII. 20.) Korm. rendelet",
+      "title": "a mikrogazdálkodói egyszerűsített éves beszámolóról",
+      "reason": "Mikrogazdálkodói egyszerűsített éves beszámoló.",
+      "status": "in_force",
+      "in_force_from": "2013-01-01"
+    },
+    {
+      "njt_id": "2016-479-20-22",
+      "citation": "479/2016. (XII. 28.) Korm. rendelet",
+      "title": "a számviteli törvény szerinti egyes egyéb szervezetek beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Egyes egyéb szervezetek beszámolókészítési és könyvvezetési kötelezettségének sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2017-01-01"
+    },
+    {
+      "njt_id": "2013-4-20-22",
+      "citation": "4/2013. (I. 11.) Korm. rendelet",
+      "title": "az államháztartás számviteléről",
+      "reason": "Az államháztartás számviteléről szóló kormányrendelet, költségvetési szervek és önkormányzatok könyvviteléhez.",
+      "status": "in_force",
+      "in_force_from": "2014-01-01"
+    },
+    {
+      "njt_id": "2013-296-20-22",
+      "citation": "296/2013. (VII. 29.) Korm. rendelet",
+      "title": "az egyházi jogi személyek beszámolókészítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Egyházi jogi személyek beszámolókészítési és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2014-01-01"
+    },
+    {
+      "njt_id": "2000-192-20-22",
+      "citation": "192/2000. (XI. 24.) Korm. rendelet",
+      "title": "a biztosítók éves beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Biztosítók éves beszámoló készítési és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2001-01-01"
+    },
+    {
+      "njt_id": "2000-250-20-22",
+      "citation": "250/2000. (XII. 24.) Korm. rendelet",
+      "title": "a hitelintézetek és a pénzügyi vállalkozások éves beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Hitelintézetek és pénzügyi vállalkozások éves beszámoló készítési és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2001-01-01"
+    },
+    {
+      "njt_id": "2000-251-20-22",
+      "citation": "251/2000. (XII. 24.) Korm. rendelet",
+      "title": "a befektetési vállalkozások éves beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Befektetési vállalkozások éves beszámoló készítési és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2001-01-01"
+    },
+    {
+      "njt_id": "2000-215-20-22",
+      "citation": "215/2000. (XII. 11.) Korm. rendelet",
+      "title": "a befektetési alapok éves beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Befektetési alapok éves beszámoló készítési és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2001-01-01"
+    },
+    {
+      "njt_id": "2000-222-20-22",
+      "citation": "222/2000. (XII. 19.) Korm. rendelet",
+      "title": "a magánnyugdíjpénztárak beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Magánnyugdíjpénztárak beszámoló készítési és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2001-01-01"
+    },
+    {
+      "njt_id": "2000-223-20-22",
+      "citation": "223/2000. (XII. 19.) Korm. rendelet",
+      "title": "az önkéntes nyugdíjpénztárak beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Önkéntes nyugdíjpénztárak beszámoló készítési és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2001-01-01"
+    },
+    {
+      "njt_id": "2000-252-20-22",
+      "citation": "252/2000. (XII. 24.) Korm. rendelet",
+      "title": "az önkéntes kölcsönös egészség- és önsegélyező pénztárak beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Önkéntes kölcsönös egészség- és önsegélyező pénztárak beszámolási és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2001-01-01"
+    },
+    {
+      "njt_id": "2009-327-20-22",
+      "citation": "327/2009. (XII. 29.) Korm. rendelet",
+      "title": "az egyes pénz- és tőkepiaci szolgáltatásokat is végző egyéb vállalkozások éves beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Pénz- és tőkepiaci szolgáltatást is végző egyéb vállalkozások beszámolási és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2010-01-01"
+    },
+    {
+      "njt_id": "2015-459-20-22",
+      "citation": "459/2015. (XII. 29.) Korm. rendelet",
+      "title": "a tőzsdék, a központi értéktári és a központi szerződő fél tevékenységet végző szervezetek éves beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Tőzsdék, központi értéktár és központi szerződő fél beszámolási és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2016-01-01"
+    },
+    {
+      "njt_id": "2007-399-20-22",
+      "citation": "399/2007. (XII. 27.) Korm. rendelet",
+      "title": "a foglalkoztatói nyugdíjszolgáltató intézmények éves beszámoló készítési és könyvvezetési kötelezettségének sajátosságairól",
+      "reason": "Foglalkoztatói nyugdíjszolgáltató intézmények beszámolási és könyvvezetési sajátosságai.",
+      "status": "in_force",
+      "in_force_from": "2008-01-01"
+    },
+    {
+      "njt_id": "2000-225-20-22",
+      "citation": "225/2000. (XII. 19.) Korm. rendelet",
+      "title": "a felszámolás számviteli feladatairól",
+      "reason": "A felszámolás számviteli feladatai.",
+      "status": "in_force",
+      "in_force_from": "2001-01-01"
+    },
+    {
+      "njt_id": "2006-72-20-22",
+      "citation": "72/2006. (IV. 3.) Korm. rendelet",
+      "title": "a végelszámolás számviteli feladatairól",
+      "reason": "A végelszámolás számviteli feladatai.",
+      "status": "in_force",
+      "in_force_from": "2006-07-01"
+    },
+    {
+      "njt_id": "2009-237-20-22",
+      "citation": "237/2009. (X. 20.) Korm. rendelet",
+      "title": "a felszámolási eljárásban az adós vagyontárgyainak nyilvános értékesítésére vonatkozó részletes szabályokról, továbbá a felszámolás számviteli feladatairól szóló 225/2000. (XII. 19.) Korm. rendelet módosításáról",
+      "reason": "Felszámolási vagyontárgyak nyilvános értékesítése, a felszámolás számviteli feladatai mellett.",
+      "status": "in_force",
+      "in_force_from": "2009-10-28"
+    },
+    {
+      "njt_id": "2003-202-20-22",
+      "citation": "202/2003. (XII. 10.) Korm. rendelet",
+      "title": "a magyar számviteli standardokról, azok értelmezéseiről és a kapcsolódó eljárási rendről",
+      "reason": "Magyar számviteli standardok és az azokhoz tartozó eljárási rend. Az IFRS egyedi alkalmazása nem rendelet, hanem kormányhatározat.",
+      "status": "in_force",
+      "in_force_from": "2004-01-01"
+    },
+    {
+      "njt_id": "2009-11-20-1U",
+      "citation": "11/2009. (IV. 28.) IRM–MeHVM–PM együttes rendelet",
+      "title": "a számviteli törvény szerinti beszámoló elektronikus úton történő letétbe helyezéséről és közzétételéről",
+      "reason": "A számviteli beszámoló elektronikus letétbe helyezése és közzététele.",
+      "status": "in_force",
+      "in_force_from": "2009-05-01"
+    },
+    {
+      "njt_id": "2014-23-20-2X",
+      "citation": "23/2014. (VI. 30.) NGM rendelet",
+      "title": "a számla és a nyugta adóigazgatási azonosításáról, valamint az elektronikus formában megőrzött számlák adóhatósági ellenőrzéséről",
+      "reason": "Számla és nyugta adóigazgatási azonosítása, az elektronikus számlamegőrzés és az online számla adatszolgáltatás alapja.",
+      "status": "in_force",
+      "in_force_from": "2014-07-01"
+    },
+    {
+      "njt_id": "2013-48-20-2X",
+      "citation": "48/2013. (XI. 15.) NGM rendelet",
+      "title": "a pénztárgépek műszaki követelményeiről, a nyugtakibocsátásra szolgáló pénztárgépek forgalmazásáról, használatáról és szervizeléséről, valamint a pénztárgéppel rögzített adatok adóhatóság felé történő szolgáltatásáról",
+      "reason": "Online pénztárgép műszaki követelményei, használata és a pénztárgép-adatok adóhatósági szolgáltatása.",
+      "status": "in_force",
+      "in_force_from": "2013-11-16"
+    },
+    {
+      "njt_id": "2025-8-20-2X",
+      "citation": "8/2025. (III. 31.) NGM rendelet",
+      "title": "az e-pénztárgépek forgalmazásáról, üzemeltetéséről, valamint az e-pénztárgépek és az e-nyugta kiállításának követelményeiről",
+      "reason": "E-pénztárgép és e-nyugta forgalmazása, üzemeltetése és kiállítási követelményei.",
+      "status": "in_force",
+      "in_force_from": "2025-04-01"
+    },
+    {
+      "njt_id": "2013-16-20-2X",
+      "citation": "16/2013. (VI. 3.) NGM rendelet",
+      "title": "a nyugtaadási kötelezettség pénztárgéppel való teljesítésére kötelezett adóalanyoknak a pénztárgép jogszabályban meghatározott, online kapcsolatra képes, adóügyi ellenőrzési egységgel rendelkező pénztárgépre való 2013. évi cseréjéhez nyújtott támogatásról, valamint ezzel és az online kapcsolatra képes, adóügyi ellenőrzési egységgel rendelkező pénztárgép bevezetésével összefüggésben egyes miniszteri rendeletek módosításáról",
+      "reason": "Mely adóalanyoknak kell a nyugtaadást online pénztárgéppel teljesíteni.",
+      "status": "in_force",
+      "in_force_from": "2013-06-04"
+    },
+    {
+      "njt_id": "2013-13-20-2X",
+      "citation": "13/2013. (III. 29.) NGM rendelet",
+      "title": "a pénztárgépek és taxaméterek műszaki követelményeiről, a nyugtakibocsátásra szolgáló pénztárgépek és taxaméterek forgalmazásáról, használatáról és szervizeléséről, valamint a pénztárgéppel rögzített adatok adóhatóság felé történő szolgáltatásáról szóló 3/2013. (II. 15.) NGM rendelet módosításáról",
+      "reason": "Pénztárgépek és taxaméterek műszaki követelményei, forgalmazása és használata.",
+      "status": "in_force",
+      "in_force_from": "2013-03-30"
+    },
+    {
+      "njt_id": "2013-74-20-2X",
+      "citation": "74/2013. (XII. 30.) NGM rendelet",
+      "title": "az üzemeltető részére nyújtott, az általános forgalmi adóról szóló törvény szerinti, a nyugtaadási kötelezettség gépi kiállítással történő megvalósítása esetén kötelező, közvetlen adatlekérdezéssel megvalósított adatszolgáltatást biztosító valamennyi szolgáltatás hatósági áráról és a hatósági árszabályozás részletes szabályairól és egyéb adózási tárgyú NGM rendelet módosításáról",
+      "reason": "A gépi nyugtaadáshoz kapcsolódó, az általános forgalmi adó szabályai szerinti üzemeltetői támogatás.",
+      "status": "in_force",
+      "in_force_from": "2014-01-01"
+    },
+    {
+      "njt_id": "2017-465-20-22",
+      "citation": "465/2017. (XII. 28.) Korm. rendelet",
+      "title": "az adóigazgatási eljárás részletszabályairól",
+      "reason": "Az adóigazgatási rendtartás (Air.) és az adózás rendje (Art.) végrehajtási rendelete: határidők, képviselet, ellenőrzés, jogkövetési vizsgálat.",
+      "status": "in_force",
+      "in_force_from": "2018-01-01"
+    },
+    {
+      "njt_id": "2020-13-20-53",
+      "citation": "13/2020. (XII. 23.) PM rendelet",
+      "title": "az Elektronikus Közúti Áruforgalom Ellenőrző Rendszer működéséről",
+      "reason": "EKÁER, az elektronikus közúti áruforgalom ellenőrzése és a kapcsolódó bejelentés.",
+      "status": "in_force",
+      "in_force_from": "2021-01-01"
+    },
+    {
+      "njt_id": "2025-45-20-2X",
+      "citation": "45/2025. (XII. 23.) NGM rendelet",
+      "title": "a transzferár-nyilvántartásról és a transzferár-adatszolgáltatásról",
+      "reason": "Transzferár-nyilvántartás és a kapcsolódó adóhatósági adatszolgáltatás.",
+      "status": "in_force",
+      "in_force_from": "2026-01-23"
+    },
+    {
+      "njt_id": "2014-165-20-22",
+      "citation": "165/2014. (VII. 17.) Korm. rendelet",
+      "title": "a fejlesztési adókedvezményről",
+      "reason": "Fejlesztési adókedvezmény a társasági adóban.",
+      "status": "in_force",
+      "in_force_from": "2014-07-18"
+    },
+    {
+      "njt_id": "2002-34-20-53",
+      "citation": "34/2002. (XI. 26.) PM rendelet",
+      "title": "a társasági adókedvezményhez kapcsolódó bejelentendő adatokról",
+      "reason": "A társasági adókedvezményhez bejelentendő adatok.",
+      "status": "in_force",
+      "in_force_from": "2002-11-26"
+    },
+    {
+      "njt_id": "2003-32-20-53",
+      "citation": "32/2003. (XII. 4.) PM rendelet",
+      "title": "a társasági adókedvezményhez kapcsolódóan bejelentett adatok módosításáról",
+      "reason": "A társasági adókedvezményhez bejelentett adatok módosítása.",
+      "status": "in_force",
+      "in_force_from": "2004-01-01"
+    },
+    {
+      "njt_id": "2002-50-20-53",
+      "citation": "50/2002. (XII. 29.) PM rendelet",
+      "title": "a fejlesztési adókedvezmény engedélyezése iránti eljárás kezdeményezéséért fizetendő igazgatási szolgáltatási díjról",
+      "reason": "A fejlesztési adókedvezmény engedélyezési eljárásának igazgatási szolgáltatási díja.",
+      "status": "in_force",
+      "in_force_from": "2003-01-01"
+    },
+    {
+      "njt_id": "2018-318-20-22",
+      "citation": "318/2018. (XII. 27.) Korm. rendelet",
+      "title": "a filmalkotások és a látvány-csapatsportok társasági adón keresztül történő támogatási keretösszegének megállapításáról, valamint a látvány-csapatsport támogatását biztosító támogatási igazolás kiállításáról, felhasználásáról, a támogatás elszámolásának és ellenőrzésének, valamint visszafizetésének szabályairól szóló 107/2011. (VI. 30.) Korm. rendelet módosításáról",
+      "reason": "Filmalkotások és látvány-csapatsportok társasági adóban érvényesíthető támogatási keretösszege.",
+      "status": "in_force",
+      "in_force_from": "2019-01-01"
+    },
+    {
+      "njt_id": "2010-11-20-53",
+      "citation": "11/2010. (III. 31.) PM rendelet",
+      "title": "egyes, az általános forgalmi adót és a jövedéki adót érintő kiváltságok, kedvezmények és mentességek érvényesítésének végrehajtásáról",
+      "reason": "Az általános forgalmi adót és a jövedéki adót érintő kiváltságok, kedvezmények és mentességek végrehajtása.",
+      "status": "in_force",
+      "in_force_from": "2010-04-01"
+    },
+    {
+      "njt_id": "2010-15-20-2X",
+      "citation": "15/2010. (XII. 28.) NGM rendelet",
+      "title": "a közhasznú tevékenységet folytató személyt, szervezetet, továbbá a külföldi illetőségű adományozót és a tőle származó pénzbeni adomány kedvezményezettjét terhelő igazolási kötelezettségekről, valamint az általános forgalmi adó-visszatéríttetési kérelmek kötelező adattartalmáról és az utólagos általános forgalmi adóvisszatérítés egyes eljárási szabályairól",
+      "reason": "Közhasznú adomány és külföldi adományozó személyi jövedelemadó-kedvezményéhez kapcsolódó igazolások.",
+      "status": "in_force",
+      "in_force_from": "2011-01-01"
+    },
+    {
+      "njt_id": "2016-467-20-22",
+      "citation": "467/2016. (XII. 23.) Korm. rendelet",
+      "title": "a szociális hozzájárulási adóhoz kapcsolódó megtakarítások kezeléséről",
+      "reason": "A szociális hozzájárulási adóhoz kapcsolódó megtakarítások kezelése.",
+      "status": "in_force",
+      "in_force_from": "2017-01-01"
+    },
+    {
+      "njt_id": "2026-4-20-2X",
+      "citation": "4/2026. (I. 26.) NGM rendelet",
+      "title": "a globális minimum-adószintet biztosító kiegészítő adókkal kapcsolatos bejelentési, bevallási és adófizetési kötelezettség részletes szabályairól",
+      "reason": "Globális minimumadó (kiegészítő adók) bejelentése, bevallása és megfizetése.",
+      "status": "in_force",
+      "in_force_from": "2026-02-26"
+    },
+    {
+      "njt_id": "2025-38-20-2X",
+      "citation": "38/2025. (XII. 19.) NGM rendelet",
+      "title": "a globális minimum-adószintet biztosító kiegészítő adók megállapításával kapcsolatos adómentességek részletes szabályairól",
+      "reason": "A globális minimumadó megállapításához kapcsolódó adómentességek részletes szabályai.",
+      "status": "in_force",
+      "in_force_from": "2026-01-19"
+    },
+    {
+      "njt_id": "2025-46-20-2X",
+      "citation": "46/2025. (XII. 23.) NGM rendelet",
+      "title": "a globális minimum-adószintet biztosító kiegészítő adókkal kapcsolatos adatszolgáltatás részletes szabályairól",
+      "reason": "A globális minimumadóhoz kapcsolódó adatszolgáltatás részletes szabályai.",
+      "status": "in_force",
+      "in_force_from": "2026-01-01"
+    }
+  ]
+}

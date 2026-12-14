@@ -49,9 +49,9 @@ export async function listSources(
           url: 'https://njt.hu',
           license: 'Official legal text publication (see portal terms at njt.hu)',
           coverage:
-            'Curated set of key Hungarian statutes covering data protection, cybersecurity, ' +
-            'electronic commerce, telecommunications, public procurement, trade secrets, ' +
-            'trust services, and criminal cybercrime provisions',
+            'Hungarian statutes from Nemzeti Jogszabálytár, plus a curated set of in-force ' +
+            'accounting and tax decrees (könyvelés, számlázás, Art./Air. végrehajtás, ÁFA, SZJA, TAO, ' +
+            'KIVA/KATA, szocho, helyi adó). The decree list is data/decrees-accounting.json.',
           languages: ['hu', 'en'],
         },
       ],

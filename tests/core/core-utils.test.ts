@@ -107,6 +107,25 @@ describe('resolveDocumentId', () => {
 
     expect(resolveDocumentId(db, 'non-existent statute')).toBeNull();
   });
+
+  it('resolves a decree citation and its database id without matching a statute', () => {
+    const db = trackDb(createTestDb());
+    db.prepare(`
+      INSERT INTO legal_documents (
+        id, type, title, title_en, short_name, status, issued_date, in_force_date, url, description
+      ) VALUES (
+        'hu-decree-2014-23-20-2x', 'decree',
+        '23/2014. (VI. 30.) NGM rendelet a számla és a nyugta adóigazgatási azonosításáról',
+        NULL, '23/2014. (VI. 30.) NGM rendelet', 'in_force',
+        '2014-06-30', '2014-07-01', 'https://njt.hu/jogszabaly/2014-23-20-2X', 'számla'
+      )
+    `).run();
+
+    expect(resolveDocumentId(db, '23/2014. (VI. 30.) NGM rendelet')).toBe('hu-decree-2014-23-20-2x');
+    expect(resolveDocumentId(db, '23/2014. (VI. 30.) NGM rendelet 10. §')).toBe('hu-decree-2014-23-20-2x');
+    expect(resolveDocumentId(db, 'hu-decree-2014-23-20-2x')).toBe('hu-decree-2014-23-20-2x');
+    expect(resolveDocumentId(db, '2012. évi I. törvény')).toBeNull();
+  });
 });
 
 describe('capabilities', () => {

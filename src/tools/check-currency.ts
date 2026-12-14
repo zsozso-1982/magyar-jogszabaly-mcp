@@ -41,20 +41,22 @@ export async function checkCurrency(
   }
 
   const doc = db.prepare(
-    'SELECT id, title, status, issued_date, in_force_date FROM legal_documents WHERE id = ?'
+    'SELECT id, title, status, type, issued_date, in_force_date FROM legal_documents WHERE id = ?'
   ).get(resolvedId) as {
     id: string;
     title: string;
     status: string;
+    type?: string;
     issued_date: string | null;
     in_force_date: string | null;
   };
 
+  const documentKind = doc.type === 'decree' ? 'decree' : 'statute';
   const warnings: string[] = [];
   if (doc.status === 'repealed') {
-    warnings.push('This statute has been repealed and is no longer in force.');
+    warnings.push(`This ${documentKind} has been repealed and is no longer in force.`);
   } else if (doc.status === 'not_yet_in_force') {
-    warnings.push('This statute has not yet entered into force.');
+    warnings.push(`This ${documentKind} has not yet entered into force.`);
   }
 
   return {

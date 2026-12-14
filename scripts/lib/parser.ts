@@ -5,6 +5,8 @@
  * produces seed JSON compatible with the database builder.
  */
 
+export type LegalDocumentType = 'statute' | 'decree';
+
 export interface ActIndexEntry {
   id: string;
   title: string;
@@ -15,6 +17,8 @@ export interface ActIndexEntry {
   inForceDate?: string;
   url: string;
   description?: string;
+  /** Statutes stay the default. Decrees set this explicitly. */
+  documentType?: LegalDocumentType;
 }
 
 export interface ParsedProvision {
@@ -33,7 +37,7 @@ export interface ParsedDefinition {
 
 export interface ParsedAct {
   id: string;
-  type: 'statute';
+  type: LegalDocumentType;
   title: string;
   title_en?: string;
   short_name?: string;
@@ -390,7 +394,7 @@ export function parseHungarianHtml(html: string, act: ActIndexEntry): ParsedAct 
 
   return {
     id: act.id,
-    type: 'statute',
+    type: act.documentType ?? 'statute',
     title: keepCustomTitle ? act.title : (officialTitle ?? act.title),
     title_en: act.titleEn,
     short_name: act.shortName,

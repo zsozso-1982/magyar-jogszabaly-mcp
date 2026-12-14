@@ -142,6 +142,27 @@ Felhasználó kérdése
 
 ---
 
+## Könyvelői és adózási rendeletek
+
+A törvénykorpusz mellett a seed tartalmaz egy válogatott, hatályos **rendelet** készletet könyvelőknek és adógyakorlatnak. A lista a `data/decrees-accounting.json` fájlban van: `njt_id`, hivatkozás, cím és indoklás. Az njt.hu (élő felület: njt.jog.gov.hu) 2026-12-14-i hatályos állapota a forrás.
+
+A készlet többek között a számláról és a nyugtáról szóló 23/2014. NGM rendeletet, az online pénztárgép és az e-pénztárgép szabályait, az Art. és az Air. végrehajtási rendeletét (465/2017. Korm. rendelet), az EKÁER-t, a transzferár-nyilvántartást, a sajátos számviteli kormányrendeleteket (egyéb szervezetek, mikrogazdálkodó, államháztartás, pénzügyi szektor, felszámolás és végelszámolás), a könyvviteli szolgáltatók nyilvántartását és a mérlegképes könyvelői képzést, valamint a globális minimumadó rendeleteit fogja át.
+
+Ami szándékosan kimaradt:
+
+- Az ÁFA, az SZJA, a TAO, a KIVA, a KATA, a szociális hozzájárulási adó és a helyi adó általános szabályai törvényben vannak, azok a törvénykorpusz részei.
+- Az IFRS egyedi beszámolási célú alkalmazása kormányhatározat (1387/2015. és 1639/2014. Korm. határozat), nem rendelet. A konszolidált beszámoló szabályai a számviteli törvényben és az ágazati kormányrendeletekben vannak.
+- Hatályon kívül: a 13/1991. PM rendelet (helyi adónyilvántartás) és a 24/1995. PM rendelet (korábbi számlarendelet).
+
+Új rendelet felvétele: egy objektum a `decrees` tömbbe, majd
+
+```bash
+npm run ingest:decrees
+npm run build:db
+```
+
+A `npm run ingest:decrees` csak ezt a listát tölti le, a törvények seedjét nem írja felül. A dokumentum típusa `decree`, az azonosító `hu-decree-...`. Hivatkozás, amit a citation parser felismer: `23/2014. (VI. 30.) NGM rendelet 10. §`.
+
 ## Adatforrások és Frissesség
 
 Minden tartalom hiteles magyar jogi adatbázisokból származik:
@@ -184,7 +205,8 @@ npm run build
 ### Adatbázis kezelés
 
 ```bash
-npm run build:db            # SQLite adatbázis újraépítése
+npm run build:db            # SQLite adatbázis újraépítése a seedből
+npm run ingest:decrees      # csak a data/decrees-accounting.json rendeletei
 ```
 
 ---
