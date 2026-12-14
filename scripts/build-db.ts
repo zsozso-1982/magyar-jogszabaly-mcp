@@ -22,7 +22,7 @@ const DB_PATH = path.resolve(__dirname, '../data/database.db');
 // Seed file types
 interface DocumentSeed {
   id: string;
-  type: 'statute';
+  type: 'statute' | 'decree';
   title: string;
   title_en?: string;
   short_name?: string;
@@ -71,7 +71,7 @@ const SCHEMA = `
 -- Legal documents (statutes)
 CREATE TABLE legal_documents (
   id TEXT PRIMARY KEY,
-  type TEXT NOT NULL CHECK(type IN ('statute', 'bill', 'case_law')),
+  type TEXT NOT NULL CHECK(type IN ('statute', 'bill', 'case_law', 'decree')),
   title TEXT NOT NULL,
   title_en TEXT,
   short_name TEXT,

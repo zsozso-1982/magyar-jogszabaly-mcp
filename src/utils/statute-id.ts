@@ -39,6 +39,64 @@ function parseHungarianReference(input: string): string | null {
   return `hu-law-${year}-${lawNumber}-00-00`;
 }
 
+export interface DecreeCitationParts {
+  number: string;
+  year: string;
+  issuer: string;
+  section?: string;
+}
+
+const DECREE_MONTH = 'XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I';
+
+/**
+ * Parse a decree citation such as "23/2014. (VI. 30.) NGM rendelet 10. §"
+ * or "465/2017. (XII. 28.) Korm. rendelet".
+ * The date in parentheses is optional. A trailing paragraph pinpoint is ignored.
+ */
+export function parseDecreeCitation(input: string): DecreeCitationParts | null {
+  const match = input.trim().match(new RegExp(
+    `^(\\d{1,4})\\s*/\\s*(\\d{4})\\.` +
+    `(?:\\s*\\(\\s*(?:${DECREE_MONTH})\\.\\s*\\d{1,2}\\.\\s*\\))?` +
+    `\\s+([A-ZÁÉÍÓÖŐÚÜŰ][A-ZÁÉÍÓÖŐÚÜŰa-záéíóöőúüű0-9.]*` +
+    `(?:\\s*[–-]\\s*[A-ZÁÉÍÓÖŐÚÜŰ][A-ZÁÉÍÓÖŐÚÜŰa-záéíóöőúüű0-9.]*)*)\\.?` +
+    `\\s+(?:együttes\\s+)?rendelet(?:e)?` +
+    `(?:\\s+(\\d+(?:/[A-Za-z]+)?)\\.\\s*§(?:\\s*\\([^)]*\\))?)?` +
+    `\\s*$`,
+    'i',
+  ));
+  if (!match) return null;
+
+  const issuer = match[3].replace(/\.+$/g, '').trim();
+  if (issuer.length < 2) return null;
+
+  return {
+    number: match[1],
+    year: match[2],
+    issuer,
+    section: match[4],
+  };
+}
+
+function resolveDecreeCitation(
+  db: InstanceType<typeof Database>,
+  input: string,
+): string | null {
+  const parsed = parseDecreeCitation(input);
+  if (!parsed) return null;
+
+  const numberYear = `%${parsed.number}/${parsed.year}.%`;
+  const issuer = `%${parsed.issuer}%rendelet%`;
+  const row = db.prepare(
+    `SELECT id FROM legal_documents
+     WHERE type = 'decree'
+       AND (LOWER(short_name) LIKE LOWER(?) OR LOWER(title) LIKE LOWER(?))
+       AND (LOWER(short_name) LIKE LOWER(?) OR LOWER(title) LIKE LOWER(?))
+     LIMIT 1`,
+  ).get(numberYear, numberYear, issuer, issuer) as { id: string } | undefined;
+
+  return row?.id ?? null;
+}
+
 /**
  * Resolve a document identifier to a database document ID.
  * Supports:
@@ -61,6 +119,10 @@ export function resolveDocumentId(
   ).get(trimmed) as { id: string } | undefined;
   if (directMatch) return directMatch.id;
 
+  // Decree citation: "23/2014. (VI. 30.) NGM rendelet" or with "10. §"
+  const decreeId = resolveDecreeCitation(db, trimmed);
+  if (decreeId) return decreeId;
+
   // Hungarian formal format: "2012. évi I. törvény" → "hu-law-2012-1-00-00"
   const hungarianId = parseHungarianReference(trimmed);
   if (hungarianId) {
@@ -68,6 +130,17 @@ export function resolveDocumentId(
       'SELECT id FROM legal_documents WHERE id = ?'
     ).get(hungarianId) as { id: string } | undefined;
     if (hunMatch) return hunMatch.id;
+  }
+
+  // hu-decree prefix match (issuer code is alphanumeric, e.g. hu-decree-2014-23-20-2x)
+  if (trimmed.toLowerCase().startsWith('hu-decree-')) {
+    const idMatch = trimmed.toLowerCase().match(/^(hu-decree-\d{4}-\d+-[0-9a-z]{2}-[0-9a-z]{2})/);
+    if (idMatch) {
+      const match = db.prepare(
+        'SELECT id FROM legal_documents WHERE id = ?'
+      ).get(idMatch[1]) as { id: string } | undefined;
+      if (match) return match.id;
+    }
   }
 
   // hu-law prefix match (strip trailing spaces/extra chars)

@@ -180,6 +180,33 @@ describe('validateCitationTool', () => {
     expect(sectionWord.results.valid).toBe(true);
     expect(sectionWord.results.provision_ref).toBe('s1');
   });
+
+  it('resolves a Hungarian decree citation to a section', async () => {
+    const db = trackDb(createTestDb());
+    db.prepare(`
+      INSERT INTO legal_documents (
+        id, type, title, short_name, status, url, description
+      ) VALUES (
+        'hu-decree-2014-23-20-2x', 'decree',
+        '23/2014. (VI. 30.) NGM rendelet a számla és a nyugta adóigazgatási azonosításáról',
+        '23/2014. (VI. 30.) NGM rendelet', 'in_force',
+        'https://njt.hu/jogszabaly/2014-23-20-2X', 'számla'
+      )
+    `).run();
+    db.prepare(`
+      INSERT INTO legal_provisions (document_id, provision_ref, chapter, section, title, content)
+      VALUES ('hu-decree-2014-23-20-2x', 's10', 'I. Fejezet', '10', '10. §', 'A számla kötelező adattartalma.')
+    `).run();
+
+    const cited = await validateCitationTool(db, { citation: '23/2014. (VI. 30.) NGM rendelet 10. §' });
+    expect(cited.results.valid).toBe(true);
+    expect(cited.results.document_id).toBe('hu-decree-2014-23-20-2x');
+    expect(cited.results.provision_ref).toBe('s10');
+    expect(cited.results.normalized).toContain('10. §');
+
+    const currency = await checkCurrency(db, { document_id: '465/2017. (XII. 28.) Korm. rendelet' });
+    expect(currency.results.status).toBe('not_found');
+  });
 });
 
 describe('buildLegalStance', () => {

@@ -3,7 +3,7 @@
  */
 
 import type Database from '@ansvar/mcp-sqlite';
-import { resolveDocumentId } from '../utils/statute-id.js';
+import { parseDecreeCitation, resolveDocumentId } from '../utils/statute-id.js';
 import { generateResponseMetadata, type ToolResponse } from '../utils/metadata.js';
 
 export interface ValidateCitationInput {
@@ -36,6 +36,13 @@ function parseCitation(citation: string): { documentRef: string; sectionRef?: st
   const trimmed = citation.trim();
   if (!trimmed) return null;
 
+  // Decree: "23/2014. (VI. 30.) NGM rendelet 10. §" or without a section
+  const decree = parseDecreeCitation(trimmed);
+  if (decree) {
+    const documentRef = trimmed.replace(/\s+\d+(?:\/[A-Za-z]+)?\.\s*§(?:\s*\([^)]*\))?\s*$/i, '').trim();
+    return { documentRef, sectionRef: decree.section };
+  }
+
   // Hungarian formal: "2012. évi I. törvény 116. §" or "2013. évi V. törvény 6:272. §" or "116/A. §"
   const hungarianFull = trimmed.match(
     /^(\d{4}\.\s*évi\s+[IVXLCDM]+\.\s*törvény)\s+(\d+(?::\d+)?(?:\/[A-Za-z])?)\.\s*§/i
@@ -52,9 +59,9 @@ function parseCitation(citation: string): { documentRef: string; sectionRef?: st
     return { documentRef: hungarianDoc[1].trim() };
   }
 
-  // Database ID + section: "hu-law-2012-1-00-00 s116" or "hu-law-2013-5-00-00 s6:272"
+  // Database ID + section: "hu-law-2012-1-00-00 s116" or "hu-decree-2014-23-20-2x s10"
   const dbIdWithSection = trimmed.match(
-    /^(hu-law-\d{4}-\d+-\d{2}-\d{2})\s+s?(\d+(?::\d+)?(?:\/[A-Za-z])?)$/i
+    /^(hu-(?:law-\d{4}-\d+-\d{2}-\d{2}|decree-\d{4}-\d+-[0-9a-z]{2}-[0-9a-z]{2}))\s+s?(\d+(?::\d+)?(?:\/[A-Za-z])?)$/i
   );
   if (dbIdWithSection) {
     return { documentRef: dbIdWithSection[1], sectionRef: dbIdWithSection[2] };
@@ -62,7 +69,7 @@ function parseCitation(citation: string): { documentRef: string; sectionRef?: st
 
   // Database ID only: "hu-law-2012-1-00-00"
   const dbIdOnly = trimmed.match(
-    /^(hu-law-\d{4}-\d+-\d{2}-\d{2})$/
+    /^(hu-(?:law-\d{4}-\d+-\d{2}-\d{2}|decree-\d{4}-\d+-[0-9a-z]{2}-[0-9a-z]{2}))$/i
   );
   if (dbIdOnly) {
     return { documentRef: dbIdOnly[1] };
@@ -127,13 +134,15 @@ export async function validateCitationTool(
   }
 
   const doc = db.prepare(
-    'SELECT id, title, status FROM legal_documents WHERE id = ?'
-  ).get(docId) as { id: string; title: string; status: string };
+    'SELECT id, title, status, type FROM legal_documents WHERE id = ?'
+  ).get(docId) as { id: string; title: string; status: string; type?: string };
+
+  const documentKind = doc.type === 'decree' ? 'decree' : 'statute';
 
   if (doc.status === 'repealed') {
-    warnings.push(`WARNING: This statute has been repealed.`);
+    warnings.push(`WARNING: This ${documentKind} has been repealed.`);
   } else if (doc.status === 'amended') {
-    warnings.push(`Note: This statute has been amended. Verify you are referencing the current version.`);
+    warnings.push(`Note: This ${documentKind} has been amended. Verify you are referencing the current version.`);
   }
 
   if (parsed.sectionRef) {

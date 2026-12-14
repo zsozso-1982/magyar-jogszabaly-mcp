@@ -100,8 +100,8 @@ export const TOOLS: Tool[] = [
         document_id: {
           type: 'string',
           description:
-            'Statute identifier: Act title (e.g., "Privacy Act 1988"), abbreviation, ' +
-            'or internal document ID (e.g., "privacy-act-1988").',
+            'Statute or decree identifier: Act title, decree citation ' +
+            '(e.g., "23/2014. (VI. 30.) NGM rendelet"), abbreviation, or internal document ID.',
         },
         section: {
           type: 'string',
@@ -122,13 +122,14 @@ export const TOOLS: Tool[] = [
       'Validate an Hungarian legal citation against the database — zero-hallucination check. ' +
       'Parses the citation, checks that the document and provision exist, and returns warnings about status ' +
       '(repealed, amended). Use this to verify any citation BEFORE including it in a legal analysis. ' +
-      'Supports formats: "Section 13 Privacy Act 1988", "Privacy Act 1988 s 13", "s 13".',
+      'Supports formats: "Section 13 Privacy Act 1988", "Privacy Act 1988 s 13", "s 13", ' +
+      '"2012. évi I. törvény 116. §", and decrees such as "23/2014. (VI. 30.) NGM rendelet 10. §".',
     inputSchema: {
       type: 'object',
       properties: {
         citation: {
           type: 'string',
-          description: 'Citation string to validate. Examples: "Section 13 Privacy Act 1988", "Privacy Act 1988 s 13".',
+          description: 'Citation string to validate. Examples: "2012. évi I. törvény 116. §", "23/2014. (VI. 30.) NGM rendelet 10. §".',
         },
       },
       required: ['citation'],

@@ -9,8 +9,52 @@
 const USER_AGENT =
   'Hungarian-Law-MCP/1.0 (+https://github.com/Ansvar-Systems/Hungarian-law-mcp; hello@ansvar.eu)';
 const MIN_DELAY_MS = 1200;
+const NJT_ORIGINS = ['https://njt.hu', 'https://njt.jog.gov.hu'];
 
 let lastRequestTime = 0;
+let pinnedNjtOrigin: string | null = null;
+
+function isNjtHost(hostname: string): boolean {
+  return hostname === 'njt.hu' || hostname === 'njt.jog.gov.hu';
+}
+
+function isNetworkError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  return error.name === 'TypeError' || /fetch failed|ECONN|ENOTFOUND|EAI_AGAIN|socket|network|empty reply/i.test(error.message);
+}
+
+/**
+ * njt.hu and njt.jog.gov.hu serve the same Nemzeti Jogszabálytár.
+ * Prefer a host that already answered; if the primary host is unreachable,
+ * retry the same path on the other origin.
+ */
+function candidateUrls(url: string): string[] {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return [url];
+  }
+
+  if (!isNjtHost(parsed.hostname)) return [url];
+
+  const origins = pinnedNjtOrigin
+    ? [pinnedNjtOrigin, ...NJT_ORIGINS.filter(origin => origin !== pinnedNjtOrigin)]
+    : NJT_ORIGINS;
+
+  const pathAndQuery = `${parsed.pathname}${parsed.search}`;
+  return origins.map(origin => new URL(pathAndQuery, origin).toString());
+}
+
+function rememberNjtOrigin(url: string): void {
+  try {
+    const origin = new URL(url).origin;
+    const hostname = new URL(url).hostname;
+    if (isNjtHost(hostname)) pinnedNjtOrigin = origin;
+  } catch {
+    // Ignore non-URL responses.
+  }
+}
 
 async function rateLimit(): Promise<void> {
   const now = Date.now();
@@ -70,10 +114,34 @@ async function requestWithRetry(
 /**
  * Fetch a URL with rate limiting and retries on transient failures.
  */
-export async function fetchWithRateLimit(url: string, maxRetries = 3): Promise<FetchResult> {
-  await rateLimit();
+async function fetchAcrossNjtHosts(
+  url: string,
+  init: RequestInit,
+  maxRetries: number,
+): Promise<FetchResult> {
+  const candidates = candidateUrls(url);
+  let lastError: unknown;
 
-  return requestWithRetry(
+  for (let index = 0; index < candidates.length; index++) {
+    const candidate = candidates[index];
+    const retries = candidates.length > 1 && index < candidates.length - 1 ? 0 : maxRetries;
+    try {
+      await rateLimit();
+      const result = await requestWithRetry(candidate, init, retries);
+      rememberNjtOrigin(result.url || candidate);
+      return result;
+    } catch (error) {
+      lastError = error;
+      if (!isNetworkError(error) || index === candidates.length - 1) throw error;
+      console.log(`  ${candidate} unreachable, trying alternate Nemzeti Jogszabálytár host...`);
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error(`Failed to fetch ${url}`);
+}
+
+export async function fetchWithRateLimit(url: string, maxRetries = 3): Promise<FetchResult> {
+  return fetchAcrossNjtHosts(
     url,
     {
       headers: {
@@ -82,7 +150,7 @@ export async function fetchWithRateLimit(url: string, maxRetries = 3): Promise<F
       },
       redirect: 'follow',
     },
-    maxRetries
+    maxRetries,
   );
 }
 
@@ -91,9 +159,7 @@ export async function postJsonWithRateLimit(
   payload: unknown,
   maxRetries = 3
 ): Promise<FetchResult> {
-  await rateLimit();
-
-  return requestWithRetry(
+  return fetchAcrossNjtHosts(
     url,
     {
       method: 'POST',
@@ -105,6 +171,6 @@ export async function postJsonWithRateLimit(
       body: JSON.stringify(payload),
       redirect: 'follow',
     },
-    maxRetries
+    maxRetries,
   );
 }

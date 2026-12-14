@@ -3,7 +3,7 @@
  */
 
 import { generateResponseMetadata, type ToolResponse } from '../utils/metadata.js';
-import { resolveDocumentId } from '../utils/statute-id.js';
+import { parseDecreeCitation, resolveDocumentId } from '../utils/statute-id.js';
 import type Database from '@ansvar/mcp-sqlite';
 
 export interface FormatCitationInput {
@@ -24,11 +24,13 @@ export async function formatCitationTool(
   const format = input.format ?? 'full';
   const trimmed = input.citation.trim();
 
+  const decreeMatch = parseDecreeCitation(trimmed);
+
   // Parse Hungarian format: "YYYY. évi [ROMAN]. törvény NNN. §" or "6:272. §"
   const hungarianMatch = trimmed.match(/^(\d{4})\.\s*évi\s+([IVXLCDM]+)\.\s*törvény(?:\s+(\d+(?::\d+)?(?:\/[A-Za-z])?)\.\s*§)?/i);
 
-  // Parse "document_id sNNN" format (e.g., "hu-law-2012-1-00-00 s116")
-  const dbIdMatch = trimmed.match(/^(hu-law-\d{4}-\d+-\d{2}-\d{2})\s+s(\d+[A-Za-z]*(?:\/[A-Za-z])?)$/i);
+  // Parse "document_id sNNN" format (e.g., "hu-law-2012-1-00-00 s116" or "hu-decree-2014-23-20-2x s10")
+  const dbIdMatch = trimmed.match(/^(hu-(?:law-\d{4}-\d+-\d{2}-\d{2}|decree-\d{4}-\d+-[0-9a-z]{2}-[0-9a-z]{2}))\s+s(\d+[A-Za-z]*(?:\/[A-Za-z])?)$/i);
 
   // Parse "Section N <Act>" or "Section N, <Act>"
   const sectionFirst = trimmed.match(/^Section\s+(\d+[A-Za-z]*(?:\(\d+\))?)\s*[,;]?\s+(.+)$/i);
@@ -38,7 +40,17 @@ export async function formatCitationTool(
   let section: string | undefined;
   let act: string;
 
-  if (hungarianMatch) {
+  if (decreeMatch) {
+    const decreeRef = trimmed.replace(/\s+\d+(?:\/[A-Za-z]+)?\.\s*§(?:\s*\([^)]*\))?\s*$/i, '').trim();
+    const decreeId = resolveDocumentId(db, decreeRef);
+    if (decreeId) {
+      const doc = db.prepare('SELECT title FROM legal_documents WHERE id = ?').get(decreeId) as { title: string } | undefined;
+      act = doc?.title ?? decreeRef;
+    } else {
+      act = decreeRef;
+    }
+    section = decreeMatch.section;
+  } else if (hungarianMatch) {
     // Look up full title from database
     const hunDocRef = `${hungarianMatch[1]}. évi ${hungarianMatch[2]}. törvény`;
     const hunDocId = resolveDocumentId(db, hunDocRef);

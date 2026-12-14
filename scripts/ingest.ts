@@ -13,6 +13,7 @@
  *   npm run ingest -- --full --resume               # Skip already-generated seed files
  *   npm run ingest -- --limit 50 --start 101        # Process windowed batch
  *   npm run ingest -- --skip-fetch                  # Reuse locally cached HTML where available
+ *   npm run ingest:decrees                          # Curated accounting and tax decrees only
  */
 
 import * as fs from 'fs';
@@ -40,8 +41,32 @@ interface CliArgs {
   discoverOnly: boolean;
   refreshDiscovery: boolean;
   resume: boolean;
+  decrees: boolean;
   pageSize: 10 | 20 | 50;
 }
+
+interface DecreeCatalogEntry {
+  njt_id: string;
+  citation: string;
+  title: string;
+  reason: string;
+  in_force_from?: string;
+}
+
+const PROMULGATION_MONTHS: Record<string, string> = {
+  I: '01',
+  II: '02',
+  III: '03',
+  IV: '04',
+  V: '05',
+  VI: '06',
+  VII: '07',
+  VIII: '08',
+  IX: '09',
+  X: '10',
+  XI: '11',
+  XII: '12',
+};
 
 interface DiscoverySeed {
   searchPath: string;
@@ -72,9 +97,10 @@ interface IngestionRow {
 }
 
 function toMetadataOnlyAct(act: ActIndexEntry): ParsedAct {
+  const documentType = act.documentType ?? 'statute';
   return {
     id: act.id,
-    type: 'statute',
+    type: documentType,
     title: act.title,
     title_en: act.titleEn,
     short_name: act.shortName,
@@ -84,7 +110,9 @@ function toMetadataOnlyAct(act: ActIndexEntry): ParsedAct {
     url: act.url,
     description:
       act.description ??
-      'Metadata-only entry: section-level text could not be extracted from public njt.hu HTML for this statute.',
+      (documentType === 'decree'
+        ? 'Metadata-only entry: section-level text could not be extracted from public njt.hu HTML for this decree.'
+        : 'Metadata-only entry: section-level text could not be extracted from public njt.hu HTML for this statute.'),
     provisions: [],
     definitions: [],
   };
@@ -101,6 +129,7 @@ function parseArgs(): CliArgs {
   let discoverOnly = false;
   let refreshDiscovery = false;
   let resume = false;
+  let decrees = false;
   let pageSize: 10 | 20 | 50 = 50;
 
   for (let i = 0; i < args.length; i++) {
@@ -162,6 +191,11 @@ function parseArgs(): CliArgs {
       resume = true;
       continue;
     }
+
+    if (arg === '--decrees') {
+      decrees = true;
+      continue;
+    }
   }
 
   return {
@@ -173,8 +207,42 @@ function parseArgs(): CliArgs {
     discoverOnly,
     refreshDiscovery,
     resume,
+    decrees,
     pageSize,
   };
+}
+
+function issuedDateFromCitation(citation: string): string | undefined {
+  const match = citation.match(/(\d{4})\.\s*\(([IVX]+)\.\s*(\d{1,2})\.\)/);
+  if (!match) return undefined;
+  const month = PROMULGATION_MONTHS[match[2]];
+  if (!month) return undefined;
+  return `${match[1]}-${month}-${match[3].padStart(2, '0')}`;
+}
+
+function loadAccountingDecrees(): ActIndexEntry[] {
+  const catalogPath = path.resolve(__dirname, '../data/decrees-accounting.json');
+  const parsed = JSON.parse(fs.readFileSync(catalogPath, 'utf-8')) as { decrees?: DecreeCatalogEntry[] };
+  const decrees = parsed.decrees ?? [];
+  if (decrees.length === 0) {
+    throw new Error(`No decrees listed in ${catalogPath}`);
+  }
+
+  return decrees.map(entry => {
+    const njtId = entry.njt_id.trim();
+    const citation = entry.citation.trim();
+    return {
+      id: `hu-decree-${njtId.toLowerCase()}`,
+      title: `${citation} ${entry.title}`.replace(/\s+/g, ' ').trim(),
+      shortName: citation,
+      status: 'in_force' as const,
+      issuedDate: issuedDateFromCitation(citation),
+      inForceDate: entry.in_force_from,
+      url: `https://njt.hu/jogszabaly/${njtId}`,
+      description: entry.reason,
+      documentType: 'decree' as const,
+    };
+  });
 }
 
 function decodeHtmlEntities(input: string): string {
@@ -501,7 +569,8 @@ function parseSourceCacheKey(act: ActIndexEntry): string {
 }
 
 async function fetchAndParseActs(acts: ActIndexEntry[], skipFetch: boolean, resume: boolean): Promise<void> {
-  console.log(`\nProcessing ${acts.length} Hungarian statutes from njt.hu...\n`);
+  const corpusLabel = acts.every(act => act.documentType === 'decree') ? 'decrees' : 'statutes';
+  console.log(`\nProcessing ${acts.length} Hungarian ${corpusLabel} from njt.hu...\n`);
 
   fs.mkdirSync(SOURCE_DIR, { recursive: true });
   fs.mkdirSync(SEED_DIR, { recursive: true });
@@ -705,7 +774,7 @@ async function main(): Promise<void> {
   console.log('  Source: https://njt.hu (official Hungarian legal portal)');
   console.log('  Parse target: section-level text (szakasz, "§")');
   console.log('  Rate limit: 1200ms/request');
-  console.log(`  Mode: ${args.full ? 'full corpus discovery' : 'curated corpus'}`);
+  console.log(`  Mode: ${args.decrees ? 'accounting and tax decrees' : args.full ? 'full corpus discovery' : 'curated corpus'}`);
 
   if (args.full) {
     console.log(`  In-force only: ${args.inForceOnly ? 'yes' : 'no'}`);
@@ -719,9 +788,17 @@ async function main(): Promise<void> {
   if (args.discoverOnly) console.log('  --discover-only');
   if (args.refreshDiscovery) console.log('  --refresh-discovery');
 
+  if (args.decrees && args.full) {
+    throw new Error('Use either --decrees or --full, not both.');
+  }
+
   let acts: ActIndexEntry[];
 
-  if (args.full) {
+  if (args.decrees) {
+    acts = loadAccountingDecrees();
+    console.log(`\nCurated accounting and tax decrees: ${acts.length}`);
+    console.log('  Catalog: data/decrees-accounting.json');
+  } else if (args.full) {
     let discovered = !args.refreshDiscovery
       ? readDiscoveryCache(args.inForceOnly, args.pageSize)
       : null;
