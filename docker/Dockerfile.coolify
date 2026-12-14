@@ -1,0 +1,33 @@
+# Magyar jogszabály MCP – Coolify-hoz javított Dockerfile
+# Build közben felépíti a valódi adatbázist a data/seed-ből.
+
+# ── 1. Build: kód + adatbázis ──
+FROM node:20-bookworm-slim AS builder
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
+ && rm -rf /var/lib/apt/lists/*
+COPY package*.json ./
+RUN npm ci --ignore-scripts && npm rebuild better-sqlite3
+COPY tsconfig.json ./
+COPY src ./src
+COPY scripts ./scripts
+COPY data ./data
+RUN npm run build && npm run build:db
+
+# ── 2. Futtatás ──
+FROM node:20-bookworm-slim
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/data/database.db ./data/database.db
+COPY icon.png ./
+RUN chown -R node:node /app
+USER node
+ENV NODE_ENV=production \
+    PORT=3000 \
+    HUNGARIAN_LAW_DB_PATH=/app/data/database.db
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD node -e "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "dist/http-server.js"]
