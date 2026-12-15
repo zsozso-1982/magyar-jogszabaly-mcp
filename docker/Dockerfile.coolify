@@ -1,5 +1,16 @@
 # Magyar jogszabály MCP – Coolify-hoz javított Dockerfile
-# Build közben felépíti a valódi adatbázist, és API-kulcsos védelmet ad (MCP_API_KEY).
+# Build közben felépíti a valódi adatbázist.
+#
+# Runtime env (Coolify → Environment Variables):
+#   MCP_API_KEY              — Bearer kulcs Claude / Grok Bot / mcp-remote kliensekhez (ajánlott)
+#   MCP_PUBLIC_ACCESS        — "true" = ChatGPT "No authentication" mód (alapértelmezés: ki)
+#   MCP_RATE_LIMIT_PER_MINUTE — nyilvános (kulcs nélküli) kérések / IP / perc (alap: 60)
+#   MCP_RATE_LIMIT_PER_DAY    — nyilvános kérések / IP / nap (alap: 1000)
+#   BASE_URL                 — pl. https://jog.alpoknet.hu
+#   PORT                     — alap: 3000
+#
+# A nyilvános hozzáférés a kódban alapból KI van kapcsolva; Coolify-ban kell
+# MCP_PUBLIC_ACCESS=true-t beállítani, ha a ChatGPT connector auth nélkül csatlakozik.
 
 # ── 1. Build: kód + adatbázis ──
 FROM node:20-bookworm-slim AS builder
@@ -10,9 +21,6 @@ COPY package*.json ./
 RUN npm ci --ignore-scripts && npm rebuild better-sqlite3
 COPY tsconfig.json ./
 COPY src ./src
-# API-kulcs: ha MCP_API_KEY be van állítva, csak "Authorization: Bearer <kulcs>" fogadható el
-RUN sed -i 's|^function validateBearerToken(req: IncomingMessage): boolean {|&\n  const apiKey = process.env.MCP_API_KEY;\n  if (apiKey) return req.headers.authorization === `Bearer ${apiKey}`;|' src/http-server.ts \
- && grep -q "MCP_API_KEY" src/http-server.ts
 RUN npm run build
 COPY scripts ./scripts
 COPY data ./data
@@ -30,7 +38,10 @@ RUN chown -R node:node /app
 USER node
 ENV NODE_ENV=production \
     PORT=3000 \
-    HUNGARIAN_LAW_DB_PATH=/app/data/database.db
+    HUNGARIAN_LAW_DB_PATH=/app/data/database.db \
+    MCP_PUBLIC_ACCESS=false \
+    MCP_RATE_LIMIT_PER_MINUTE=60 \
+    MCP_RATE_LIMIT_PER_DAY=1000
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD node -e "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

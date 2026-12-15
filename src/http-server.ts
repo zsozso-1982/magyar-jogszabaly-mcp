@@ -35,6 +35,13 @@ import { registerTools } from './tools/registry.js';
 import { listSources as listSourcesFn } from './tools/list-sources.js';
 import { getAbout as getAboutFn } from './tools/about.js';
 import { detectCapabilities, readDbMetadata } from './capabilities.js';
+import {
+  IpRateLimiter,
+  authorizeMcpRequest,
+  getClientIp,
+  isPublicAccessEnabled,
+  readRateLimitConfig,
+} from './utils/mcp-access.js';
 
 // Local type — avoids import from ./tools/about.js which may not exist in all repos.
 // The registerTools() `context` parameter is optional (`?`) so this is safe.
@@ -80,6 +87,11 @@ function verifyPkce(verifier: string, challenge: string): boolean {
 }
 
 function validateBearerToken(req: IncomingMessage): boolean {
+  // Coolify / production: static API key (MCP_API_KEY) takes precedence.
+  const apiKey = process.env.MCP_API_KEY;
+  if (apiKey) {
+    return req.headers.authorization === `Bearer ${apiKey}`;
+  }
   const auth = req.headers.authorization;
   if (!auth?.startsWith('Bearer ')) return false;
   return oauthTokens.has(auth.slice(7));
@@ -163,6 +175,12 @@ async function main() {
   } catch { /* table may not exist */ }
 
   const aboutContext: AboutContext = { version: SERVER_VERSION, fingerprint, dbBuilt };
+
+  const publicAccess = isPublicAccessEnabled();
+  const rateLimiter = new IpRateLimiter(readRateLimitConfig());
+  console.error(
+    `[${SERVER_NAME}] Public MCP access: ${publicAccess ? 'ON (unauthenticated + per-IP rate limit)' : 'OFF (Bearer required)'}`,
+  );
 
   /** Create a fresh MCP server instance (one per session). */
   function createMCPServer(): Server {
@@ -421,14 +439,27 @@ async function main() {
 
       // /mcp — MCP Streamable HTTP transport
       if (url.pathname === '/mcp') {
-        // Require Bearer token for POST (new session / tool calls)
-        if (req.method === 'POST' && !validateBearerToken(req)) {
-          res.writeHead(401, {
-            'Content-Type': 'application/json',
-            'WWW-Authenticate': `Bearer resource_metadata="${BASE_URL}/.well-known/oauth-protected-resource"`,
+        // POST: initialize / tools/list / tool calls.
+        // - No Authorization + MCP_PUBLIC_ACCESS=true → allow (rate-limited by IP)
+        // - Authorization present → must match MCP_API_KEY / OAuth (wrong key → 401)
+        // - Valid bearer → rate-limit exempt (Claude / Grok Bot clients)
+        if (req.method === 'POST') {
+          const decision = authorizeMcpRequest({
+            authorizationHeader: req.headers.authorization,
+            bearerValid: validateBearerToken(req),
+            publicAccess,
+            clientIp: getClientIp(req),
+            rateLimiter,
+            wwwAuthenticate: `Bearer resource_metadata="${BASE_URL}/.well-known/oauth-protected-resource"`,
           });
-          res.end(JSON.stringify({ error: 'unauthorized' }));
-          return;
+          if (!decision.ok) {
+            res.writeHead(decision.status, {
+              'Content-Type': 'application/json',
+              ...decision.headers,
+            });
+            res.end(JSON.stringify(decision.body));
+            return;
+          }
         }
         const sessionId = validSessionId(req.headers['mcp-session-id'] as string | undefined);
 

@@ -16,22 +16,24 @@ Az [Ansvar Systems](https://ansvar.eu) Hungarian Law MCP szerverére épül — 
 
 ### Távoli használat (telepítés nélkül)
 
-**Endpoint:** `https://law.49-13-169-95.nip.io/mcp`
+**Élő endpoint (Alpoknet):** `https://jog.alpoknet.hu/mcp`  
+**Referencia / nip.io:** `https://law.49-13-169-95.nip.io/mcp`
 
 | Kliens | Csatlakozás |
 |--------|-------------|
-| **Claude.ai** | Settings > Connectors > Add Integration > URL beillesztése |
-| **Claude Code** | `claude mcp add magyar-jogszabaly --transport http https://law.49-13-169-95.nip.io/mcp` |
+| **ChatGPT (web)** | Plugins → **+** → Add custom MCP server → URL `https://jog.alpoknet.hu/mcp` → **No authentication** / Nincs hitelesítés |
+| **Claude.ai** | Settings > Connectors > Add Integration → URL + Bearer (`MCP_API_KEY`) |
+| **Claude Code** | `claude mcp add magyar-jogszabaly --transport http https://jog.alpoknet.hu/mcp` |
 | **Claude Desktop** | Lásd a konfigurációt lent |
 
-**Claude Desktop** — add hozzá a `claude_desktop_config.json`-hoz:
+**Claude Desktop** — add hozzá a `claude_desktop_config.json`-hoz (Bearer: Coolify `MCP_API_KEY`):
 
 ```json
 {
   "mcpServers": {
     "magyar-jogszabaly": {
       "type": "url",
-      "url": "https://law.49-13-169-95.nip.io/mcp"
+      "url": "https://jog.alpoknet.hu/mcp"
     }
   }
 }
@@ -44,11 +46,35 @@ Az [Ansvar Systems](https://ansvar.eu) Hungarian Law MCP szerverére épül — 
   "mcp.servers": {
     "magyar-jogszabaly": {
       "type": "http",
-      "url": "https://law.49-13-169-95.nip.io/mcp"
+      "url": "https://jog.alpoknet.hu/mcp"
     }
   }
 }
 ```
+
+### ChatGPT custom MCP (auth nélkül)
+
+A ChatGPT web csak **OAuth** vagy **No authentication** módot támogat (statikus Bearer headert nem). A szerver opt-in nyilvános módban fogad kulcs nélküli kéréseket, IP-alapú rate limittel:
+
+1. Coolify-ban állítsd be: `MCP_PUBLIC_ACCESS=true` (és tartsd meg a meglévő `MCP_API_KEY`-t a Claude / Grok Bot kliensekhez).
+2. Redeploy.
+3. ChatGPT → Plugins → **+** → Add custom MCP server  
+   - **URL:** `https://jog.alpoknet.hu/mcp`  
+   - **Authentication:** No authentication / Nincs hitelesítés
+
+A `initialize` és `tools/list` hívások is működnek kulcs nélkül. Hibás Bearer → 401; túl sok nyilvános kérés ugyanarról az IP-ről → 429 + `Retry-After`.
+
+### Coolify környezeti változók
+
+| Változó | Alapérték | Jelentés |
+|---------|-----------|----------|
+| `MCP_API_KEY` | *(nincs)* | `Authorization: Bearer <kulcs>` — Claude / Grok Bot / mcp-remote |
+| `MCP_PUBLIC_ACCESS` | `false` | `true` = kulcs nélküli hozzáférés (ChatGPT) |
+| `MCP_RATE_LIMIT_PER_MINUTE` | `60` | Nyilvános kérések / IP / perc |
+| `MCP_RATE_LIMIT_PER_DAY` | `1000` | Nyilvános kérések / IP / nap |
+| `BASE_URL` | — | pl. `https://jog.alpoknet.hu` |
+
+Érvényes Bearer kulccsal érkező kérések **nem** számítanak bele a nyilvános rate limitbe.
 
 ---
 
