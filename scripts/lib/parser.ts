@@ -159,6 +159,31 @@ function articleToKey(article: string): string {
   return `ART_${article.replace(/[^0-9A-Za-z]/g, '').toUpperCase()}`;
 }
 
+/**
+ * The last section marker has no following marker, so a naive slice runs
+ * into the portal chrome: navigation, cookie banner and inline scripts.
+ */
+function endOfLegislation(html: string, from: number): number {
+  const boundaries = [
+    '<div class="clbo"',
+    'id="navigation_panel"',
+    'id="sticky-footer-wrapper"',
+    '</main>',
+    'njtConfig',
+    'njtTranslate',
+  ];
+  let end = html.length;
+  for (const boundary of boundaries) {
+    const at = html.indexOf(boundary, from);
+    if (at !== -1 && at < end) end = at;
+  }
+  const tagStart = html.lastIndexOf('<', end);
+  if (tagStart >= from && end - tagStart < 120 && !html.slice(tagStart, end).includes('>')) {
+    return tagStart;
+  }
+  return end;
+}
+
 function extractNjtBlocks(html: string): NjtBlock[] {
   const markerRegex = /<span class="jhId" id="([^"]+)"><\/span>/g;
   const markers = Array.from(html.matchAll(markerRegex));
@@ -170,9 +195,10 @@ function extractNjtBlocks(html: string): NjtBlock[] {
     if (typeof start !== 'number') continue;
 
     const chunkStart = start + marker[0].length;
-    const nextStart = (i + 1 < markers.length && typeof markers[i + 1].index === 'number')
-      ? markers[i + 1].index as number
-      : html.length;
+    const nextMarker = i + 1 < markers.length ? markers[i + 1].index : undefined;
+    const nextStart = typeof nextMarker === 'number'
+      ? nextMarker
+      : endOfLegislation(html, chunkStart);
 
     const blockHtml = html.slice(chunkStart, nextStart).trim();
     if (blockHtml.length === 0) continue;

@@ -3,8 +3,8 @@
   "jurisdiction": "HU",
   "portal": "official-source",
   "generated": "2026-12-14",
-  "total_laws": 4368,
-  "total_provisions": 131458,
+  "total_laws": 4414,
+  "total_provisions": 133138,
   "laws": [
     {
       "id": "act-c-2003-electronic-communications",
@@ -26213,6 +26213,282 @@
       "title": "2026. évi IX. törvény a Magyarország Kormánya és a Török Köztársaság Kormánya közötti légiközlekedési megállapodás kihirdetéséről",
       "provisions": 6,
       "url": "https://njt.hu/jogszabaly/2026-9-00-00"
+    },
+    {
+      "id": "hu-decree-1992-60-20-22",
+      "title": "60/1992. (IV. 1.) Korm. rendelet a közúti gépjárművek, az egyes mezőgazdasági, erdészeti és halászati erőgépek üzemanyag- és kenőanyag- fogyasztásának igazolás nélkül elszámolható mértékéről",
+      "provisions": 7,
+      "url": "https://njt.hu/jogszabaly/1992-60-20-22"
+    },
+    {
+      "id": "hu-decree-1993-5-20-39",
+      "title": "5/1993. (XII. 26.) MüM rendelet a munkavédelemről szóló 1993. évi XCIII. törvény egyes rendelkezéseinek végrehajtásáról",
+      "provisions": 17,
+      "url": "https://njt.hu/jogszabaly/1993-5-20-39"
+    },
+    {
+      "id": "hu-decree-1995-27-20-3d",
+      "title": "27/1995. (VII. 25.) NM rendelet a foglalkozás-egészségügyi szolgáltatásról",
+      "provisions": 9,
+      "url": "https://njt.hu/jogszabaly/1995-27-20-3D"
+    },
+    {
+      "id": "hu-decree-1995-89-20-22",
+      "title": "89/1995. (VII. 14.) Korm. rendelet a foglalkozás-egészségügyi szolgálatról",
+      "provisions": 7,
+      "url": "https://njt.hu/jogszabaly/1995-89-20-22"
+    },
+    {
+      "id": "hu-decree-1997-168-20-22",
+      "title": "168/1997. (X. 6.) Korm. rendelet a társadalombiztosítási nyugellátásról szóló 1997. évi LXXXI. törvény végrehajtásáról",
+      "provisions": 162,
+      "url": "https://njt.hu/jogszabaly/1997-168-20-22"
+    },
+    {
+      "id": "hu-decree-1997-217-20-22",
+      "title": "217/1997. (XII. 1.) Korm. rendelet a kötelező egészségbiztosítás ellátásairól szóló 1997. évi LXXXIII. törvény végrehajtásáról",
+      "provisions": 137,
+      "url": "https://njt.hu/jogszabaly/1997-217-20-22"
+    },
+    {
+      "id": "hu-decree-1997-268-20-22",
+      "title": "268/1997. (XII. 22.) Korm. rendelet az önkéntes kölcsönös egészség- és önsegélyező pénztárak egyes gazdálkodási szabályairól",
+      "provisions": 57,
+      "url": "https://njt.hu/jogszabaly/1997-268-20-22"
+    },
+    {
+      "id": "hu-decree-1998-223-20-22",
+      "title": "223/1998. (XII. 30.) Korm. rendelet a családok támogatásáról szóló 1998. évi LXXXIV. törvény végrehajtásáról",
+      "provisions": 57,
+      "url": "https://njt.hu/jogszabaly/1998-223-20-22"
+    },
+    {
+      "id": "hu-decree-1998-25-20-0b",
+      "title": "25/1998. (XII. 27.) EüM rendelet az elsősorban hátsérülések kockázatával járó kézi tehermozgatás minimális egészségi és biztonsági követelményeiről",
+      "provisions": 6,
+      "url": "https://njt.hu/jogszabaly/1998-25-20-0B"
+    },
+    {
+      "id": "hu-decree-1998-33-20-3d",
+      "title": "33/1998. (VI. 24.) NM rendelet a munkaköri, szakmai, illetve személyi higiénés alkalmasság orvosi vizsgálatáról és véleményezéséről",
+      "provisions": 23,
+      "url": "https://njt.hu/jogszabaly/1998-33-20-3D"
+    },
+    {
+      "id": "hu-decree-1999-50-20-0b",
+      "title": "50/1999. (XI. 3.) EüM rendelet a képernyő előtti munkavégzés minimális egészségügyi és biztonsági követelményeiről",
+      "provisions": 10,
+      "url": "https://njt.hu/jogszabaly/1999-50-20-0B"
+    },
+    {
+      "id": "hu-decree-1999-61-20-0b",
+      "title": "61/1999. (XII. 1.) EüM rendelet a biológiai tényezők hatásának kitett munkavállalók egészségének védelméről",
+      "provisions": 19,
+      "url": "https://njt.hu/jogszabaly/1999-61-20-0B"
+    },
+    {
+      "id": "hu-decree-1999-65-20-0b",
+      "title": "65/1999. (XII. 22.) EüM rendelet a munkavállalók munkahelyen történő egyéni védőeszköz használatának minimális biztonsági és egészségvédelmi követelményeiről",
+      "provisions": 11,
+      "url": "https://njt.hu/jogszabaly/1999-65-20-0B"
+    },
+    {
+      "id": "hu-decree-2002-3-20-85",
+      "title": "3/2002. (II. 8.) SZCSM–EüM együttes rendelet a munkahelyek munkavédelmi követelményeinek minimális szintjéről",
+      "provisions": 25,
+      "url": "https://njt.hu/jogszabaly/2002-3-20-85"
+    },
+    {
+      "id": "hu-decree-2002-4-20-85",
+      "title": "4/2002. (II. 20.) SZCSM–EüM együttes rendelet az építési munkahelyeken és az építési folyamatok során megvalósítandó minimális munkavédelmi követelményekről",
+      "provisions": 15,
+      "url": "https://njt.hu/jogszabaly/2002-4-20-85"
+    },
+    {
+      "id": "hu-decree-2005-22-20-0b",
+      "title": "22/2005. (VI. 24.) EüM rendelet a rezgésexpozíciónak kitett munkavállalókra vonatkozó minimális egészségi és munkabiztonsági követelményekről",
+      "provisions": 10,
+      "url": "https://njt.hu/jogszabaly/2005-22-20-0B"
+    },
+    {
+      "id": "hu-decree-2005-66-20-0b",
+      "title": "66/2005. (XII. 22.) EüM rendelet a munkavállalókat érő zajexpozícióra vonatkozó minimális egészségi és biztonsági követelményekről",
+      "provisions": 16,
+      "url": "https://njt.hu/jogszabaly/2005-66-20-0B"
+    },
+    {
+      "id": "hu-decree-2006-21-20-06",
+      "title": "21/2006. (V. 18.) IM rendelet a cégbejegyzési eljárás és a cégnyilvántartás egyes kérdéseiről",
+      "provisions": 39,
+      "url": "https://njt.hu/jogszabaly/2006-21-20-06"
+    },
+    {
+      "id": "hu-decree-2006-22-20-06",
+      "title": "22/2006. (V. 18.) IM rendelet a Cégközlönyben megjelenő közlemények közzétételéről és költségtérítéséről",
+      "provisions": 12,
+      "url": "https://njt.hu/jogszabaly/2006-22-20-06"
+    },
+    {
+      "id": "hu-decree-2006-24-20-06",
+      "title": "24/2006. (V. 18.) IM rendelet az elektronikus cégbejegyzési eljárás és cégnyilvántartás egyes kérdéseiről",
+      "provisions": 25,
+      "url": "https://njt.hu/jogszabaly/2006-24-20-06"
+    },
+    {
+      "id": "hu-decree-2010-223-20-22",
+      "title": "223/2010. (VII. 30.) Korm. rendelet az egyszerűsített foglalkoztatásról szóló 2010. évi LXXV. törvény végrehajtásáról",
+      "provisions": 9,
+      "url": "https://njt.hu/jogszabaly/2010-223-20-22"
+    },
+    {
+      "id": "hu-decree-2010-375-20-22",
+      "title": "375/2010. (XII. 31.) Korm. rendelet a közfoglalkoztatáshoz nyújtható támogatásokról",
+      "provisions": 20,
+      "url": "https://njt.hu/jogszabaly/2010-375-20-22"
+    },
+    {
+      "id": "hu-decree-2010-39-20-22",
+      "title": "39/2010. (II. 26.) Korm. rendelet a munkába járással kapcsolatos utazási költségtérítésről",
+      "provisions": 7,
+      "url": "https://njt.hu/jogszabaly/2010-39-20-22"
+    },
+    {
+      "id": "hu-decree-2011-285-20-22",
+      "title": "285/2011. (XII. 22.) Korm. rendelet a külföldi kiküldetéshez kapcsolódó elismert költségekről",
+      "provisions": 8,
+      "url": "https://njt.hu/jogszabaly/2011-285-20-22"
+    },
+    {
+      "id": "hu-decree-2011-327-20-22",
+      "title": "327/2011. (XII. 29.) Korm. rendelet a megváltozott munkaképességű személyek ellátásaival kapcsolatos eljárási szabályokról",
+      "provisions": 64,
+      "url": "https://njt.hu/jogszabaly/2011-327-20-22"
+    },
+    {
+      "id": "hu-decree-2012-327-20-22",
+      "title": "327/2012. (XI. 16.) Korm. rendelet a megváltozott munkaképességű munkavállalókat foglalkoztató munkáltatók akkreditációjáról, valamint a megváltozott munkaképességű munkavállalók foglalkoztatásához nyújtható költségvetési támogatásokról",
+      "provisions": 76,
+      "url": "https://njt.hu/jogszabaly/2012-327-20-22"
+    },
+    {
+      "id": "hu-decree-2013-256-20-22",
+      "title": "256/2013. (VII. 5.) Korm. rendelet egyes egészségügyi dolgozók és egészségügyben dolgozók illetmény- vagy bérnövelésének, valamint az ahhoz kapcsolódó támogatás igénybevételének részletes szabályairól",
+      "provisions": 67,
+      "url": "https://njt.hu/jogszabaly/2013-256-20-22"
+    },
+    {
+      "id": "hu-decree-2013-445-20-22",
+      "title": "445/2013. (XI. 28.) Korm. rendelet a harmadik országbeli állampolgárok magyarországi foglalkoztatásának nem összevont kérelmezési eljárás alapján történő engedélyezéséről, az engedélyezési kötelezettség alóli mentességről, a fővárosi és megyei kormányhivatal munkaügyi központjának az összevont kérelmezési eljárásban való szakhatósági közreműködéséről, valamint a Magyarországon engedélymentesen foglalkoztatható harmadik országbeli állampolgárok magyarországi foglalkoztatásának bejelentéséről, és a munkabér megtérítéséről",
+      "provisions": 42,
+      "url": "https://njt.hu/jogszabaly/2013-445-20-22"
+    },
+    {
+      "id": "hu-decree-2014-320-20-22",
+      "title": "320/2014. (XII. 13.) Korm. rendelet az állami foglalkoztatási szerv, a munkavédelmi és munkaügyi hatóság kijelöléséről, valamint e szervek hatósági és más feladatainak ellátásáról",
+      "provisions": 30,
+      "url": "https://njt.hu/jogszabaly/2014-320-20-22"
+    },
+    {
+      "id": "hu-decree-2015-437-20-22",
+      "title": "437/2015. (XII. 28.) Korm. rendelet a belföldi hivatalos kiküldetést teljesítő munkavállaló költségtérítéséről",
+      "provisions": 7,
+      "url": "https://njt.hu/jogszabaly/2015-437-20-22"
+    },
+    {
+      "id": "hu-decree-2016-10-20-2x",
+      "title": "10/2016. (IV. 5.) NGM rendelet a munkaeszközök és használatuk biztonsági és egészségügyi követelményeinek minimális szintjéről",
+      "provisions": 68,
+      "url": "https://njt.hu/jogszabaly/2016-10-20-2X"
+    },
+    {
+      "id": "hu-decree-2017-21-20-2x",
+      "title": "21/2017. (VIII. 3.) NGM rendelet a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló 2017. évi LIII. törvény, valamint az Európai Unió és az ENSZ Biztonsági Tanácsa által elrendelt pénzügyi és vagyoni korlátozó intézkedések végrehajtásáról szóló 2017. évi LII. törvény alapján elkészítendő belső szabályzat kötelező tartalmi elemeiről",
+      "provisions": 10,
+      "url": "https://njt.hu/jogszabaly/2017-21-20-2X"
+    },
+    {
+      "id": "hu-decree-2017-33-20-2x",
+      "title": "33/2017. (X. 26.) NGM rendelet a nemesfémmel vagy az ezekből készült tárgyakkal kereskedő és az árukereskedő szolgáltatók részére a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló 2017. évi LIII. törvény végrehajtásának, valamint az Európai Unió és az ENSZ Biztonsági Tanácsa által elrendelt pénzügyi és vagyoni korlátozó intézkedések végrehajtásáról szóló 2017. évi LII. törvény szerinti szűrőrendszer kidolgozásának és működtetése minimumkövetelményeinek részletes szabályairól",
+      "provisions": 23,
+      "url": "https://njt.hu/jogszabaly/2017-33-20-2X"
+    },
+    {
+      "id": "hu-decree-2017-388-20-22",
+      "title": "388/2017. (XII. 13.) Korm. rendelet az Országos Statisztikai Adatfelvételi Program kötelező adatszolgáltatásairól",
+      "provisions": 7,
+      "url": "https://njt.hu/jogszabaly/2017-388-20-22"
+    },
+    {
+      "id": "hu-decree-2017-469-20-22",
+      "title": "469/2017. (XII. 28.) Korm. rendelet az eljárási költségekről, az iratbetekintéssel összefüggő költségtérítésről, a költségek megfizetéséről, valamint a költségmentességről",
+      "provisions": 13,
+      "url": "https://njt.hu/jogszabaly/2017-469-20-22"
+    },
+    {
+      "id": "hu-decree-2018-76-20-22",
+      "title": "76/2018. (IV. 20.) Korm. rendelet a Széchenyi Pihenő Kártya kibocsátásának és felhasználásának szabályairól",
+      "provisions": 24,
+      "url": "https://njt.hu/jogszabaly/2018-76-20-22"
+    },
+    {
+      "id": "hu-decree-2020-12-20-22",
+      "title": "12/2020. (II. 7.) Korm. rendelet a szakképzésről szóló törvény végrehajtásáról",
+      "provisions": 349,
+      "url": "https://njt.hu/jogszabaly/2020-12-20-22"
+    },
+    {
+      "id": "hu-decree-2021-2-20-53",
+      "title": "2/2021. (II. 2.) PM rendelet a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló jogszabályok hatálya alá tartozó egyes nem pénzügyi szolgáltatók részére a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló 2017. évi LIII. törvény végrehajtásának, valamint az Európai Unió és az ENSZ Biztonsági Tanácsa által elrendelt pénzügyi és vagyoni korlátozó intézkedések végrehajtásáról szóló 2017. évi LII. törvény szerinti szűrőrendszer kidolgozásának és működtetése minimumkövetelményeinek részletes szabályairól",
+      "provisions": 20,
+      "url": "https://njt.hu/jogszabaly/2021-2-20-53"
+    },
+    {
+      "id": "hu-decree-2022-127-20-22",
+      "title": "127/2022. (III. 30.) Korm. rendelet az iskolaszövetkezetek, a közérdekű nyugdíjas szövetkezetek és a kisgyermekkel otthon lévők szövetkezetei számára fizetendő minimális szolgáltatási díjról",
+      "provisions": 6,
+      "url": "https://njt.hu/jogszabaly/2022-127-20-22"
+    },
+    {
+      "id": "hu-decree-2022-535-20-22",
+      "title": "535/2022. (XII. 21.) Korm. rendelet az apasági szabadság igénybevételéről és az azzal összefüggő költségek megtérítéséről",
+      "provisions": 8,
+      "url": "https://njt.hu/jogszabaly/2022-535-20-22"
+    },
+    {
+      "id": "hu-decree-2023-259-20-22",
+      "title": "259/2023. (VI. 28.) Korm. rendelet az iskolaszövetkezet oktatási, képzési és rekreációs célt szolgáló közösségi alapja felhasználásának általános szabályairól",
+      "provisions": 5,
+      "url": "https://njt.hu/jogszabaly/2023-259-20-22"
+    },
+    {
+      "id": "hu-decree-2024-29-20-2c",
+      "title": "29/2024. (VI. 24.) MNB rendelet a Magyar Nemzeti Bank által felügyelt szolgáltatók által alkalmazott auditált elektronikus hírközlő eszköz és működtetésének, belső szabályozása minimumkövetelményeinek, auditálása módjának, valamint az ilyen eszköz útján végzett elektronikus ügyfél-átvilágítás végrehajtásának részletszabályairól",
+      "provisions": 44,
+      "url": "https://njt.hu/jogszabaly/2024-29-20-2C"
+    },
+    {
+      "id": "hu-decree-2024-308-20-22",
+      "title": "308/2024. (X. 24.) Korm. rendelet a kötelező legkisebb munkabér és a garantált bérminimum konzultációjára vonatkozó részletes szabályokról, valamint egyes kormányrendeleteknek az Európai Unióban biztosítandó megfelelő minimálbérekről szóló, 2022. október 19-i (EU) 2022/2041 európai parlamenti és tanácsi irányelv átültetését szolgáló módosításáról",
+      "provisions": 17,
+      "url": "https://njt.hu/jogszabaly/2024-308-20-22"
+    },
+    {
+      "id": "hu-decree-2024-320-20-22",
+      "title": "320/2024. (XI. 6.) Korm. rendelet a digitális állam megvalósításához kapcsolódó egyes szervezetek kijelöléséről",
+      "provisions": 30,
+      "url": "https://njt.hu/jogszabaly/2024-320-20-22"
+    },
+    {
+      "id": "hu-decree-2025-14-20-2c",
+      "title": "14/2025. (VI. 16.) MNB rendelet a Magyar Nemzeti Bank által felügyelt szolgáltatóknak a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló törvényben foglalt egyes kötelezettségei végrehajtásának részletszabályairól, valamint e szolgáltatóknak az Európai Unió és az ENSZ Biztonsági Tanácsa által elrendelt pénzügyi és vagyoni korlátozó intézkedések végrehajtásáról szóló törvény szerinti szűrőrendszere kidolgozásának és működtetésének minimumkövetelményeiről",
+      "provisions": 58,
+      "url": "https://njt.hu/jogszabaly/2025-14-20-2C"
+    },
+    {
+      "id": "hu-decree-2025-426-20-22",
+      "title": "426/2025. (XII. 23.) Korm. rendelet a kötelező legkisebb munkabér (minimálbér) és a garantált bérminimum megállapításáról",
+      "provisions": 4,
+      "url": "https://njt.hu/jogszabaly/2025-426-20-22"
     }
   ]
 }
