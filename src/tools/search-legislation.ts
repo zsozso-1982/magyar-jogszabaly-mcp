@@ -41,7 +41,9 @@ export async function searchLegislation(
   const limit = Math.min(Math.max(input.limit ?? DEFAULT_LIMIT, 1), MAX_LIMIT);
   // Fetch extra rows to account for deduplication
   const fetchLimit = limit * 2;
-  const queryVariants = buildFtsQueryVariants(sanitizeFtsInput(input.query));
+  const sanitized = sanitizeFtsInput(input.query);
+  const queryVariants = buildFtsQueryVariants(sanitized);
+  const likePattern = buildLikePattern(sanitized);
 
   // Resolve document_id from title if provided (same resolution as get_provision)
   let resolvedDocId: string | undefined;
@@ -58,6 +60,15 @@ export async function searchLegislation(
       };
     }
   }
+
+  // Title/short_name hits first: decree and act titles are not in provisions_fts,
+  // so a query that matches only the document title would otherwise miss the act itself.
+  const titleHits = searchByDocumentTitle(db, {
+    likePattern,
+    resolvedDocId,
+    status: input.status,
+    fetchLimit,
+  });
 
   let queryStrategy = 'none';
   for (const ftsQuery of queryVariants) {
@@ -93,14 +104,18 @@ export async function searchLegislation(
 
     try {
       const rows = db.prepare(sql).all(...params) as SearchLegislationResult[];
-      if (rows.length > 0) {
+      if (rows.length > 0 || titleHits.length > 0) {
         queryStrategy = ftsQuery === queryVariants[0] ? 'exact' : 'fallback';
-        const deduped = deduplicateResults(rows, limit);
+        const merged = deduplicateResults([...titleHits, ...rows], limit);
         return {
-          results: deduped,
+          results: merged,
           _metadata: {
             ...generateResponseMetadata(db),
-            ...(queryStrategy === 'fallback' ? { query_strategy: 'broadened' } : {}),
+            ...(titleHits.length > 0
+              ? { query_strategy: 'title_match' }
+              : queryStrategy === 'fallback'
+                ? { query_strategy: 'broadened' }
+                : {}),
           },
         };
       }
@@ -110,9 +125,18 @@ export async function searchLegislation(
     }
   }
 
+  if (titleHits.length > 0) {
+    return {
+      results: deduplicateResults(titleHits, limit),
+      _metadata: {
+        ...generateResponseMetadata(db),
+        query_strategy: 'title_match',
+      },
+    };
+  }
+
   // LIKE fallback — final tier when FTS5 returns no results
   {
-    const likePattern = buildLikePattern(sanitizeFtsInput(input.query));
     let likeSql = `
       SELECT
         lp.document_id,
@@ -159,6 +183,99 @@ export async function searchLegislation(
   }
 
   return { results: [], _metadata: generateResponseMetadata(db) };
+}
+
+/**
+ * Match legal_documents.title / short_name / description, then return a few
+ * provisions from each hit so title-only queries still surface the act.
+ */
+function searchByDocumentTitle(
+  db: InstanceType<typeof Database>,
+  opts: {
+    likePattern: string;
+    resolvedDocId?: string;
+    status?: string;
+    fetchLimit: number;
+  },
+): SearchLegislationResult[] {
+  try {
+    let docSql = `
+      SELECT id, title, description
+      FROM legal_documents
+      WHERE (title LIKE ? OR IFNULL(short_name, '') LIKE ? OR IFNULL(description, '') LIKE ?)
+    `;
+    const docParams: (string | number)[] = [
+      opts.likePattern,
+      opts.likePattern,
+      opts.likePattern,
+    ];
+
+    if (opts.resolvedDocId) {
+      docSql += ' AND id = ?';
+      docParams.push(opts.resolvedDocId);
+    }
+    if (opts.status) {
+      docSql += ' AND status = ?';
+      docParams.push(opts.status);
+    }
+
+    docSql += ' LIMIT ?';
+    docParams.push(Math.min(opts.fetchLimit, 20));
+
+    const docs = db.prepare(docSql).all(...docParams) as Array<{
+      id: string;
+      title: string;
+      description: string | null;
+    }>;
+    if (docs.length === 0) return [];
+
+    const provisionSql = db.prepare(`
+      SELECT
+        document_id,
+        provision_ref,
+        chapter,
+        section,
+        title,
+        substr(content, 1, 240) as snippet
+      FROM legal_provisions
+      WHERE document_id = ?
+      ORDER BY
+        CASE
+          WHEN section GLOB '[0-9]*' THEN CAST(section AS INTEGER)
+          ELSE 9999
+        END,
+        provision_ref
+      LIMIT 3
+    `);
+
+    const rows: SearchLegislationResult[] = [];
+    for (const doc of docs) {
+      const provisions = provisionSql.all(doc.id) as Array<{
+        document_id: string;
+        provision_ref: string;
+        chapter: string | null;
+        section: string;
+        title: string | null;
+        snippet: string;
+      }>;
+      for (const prov of provisions) {
+        rows.push({
+          document_id: prov.document_id,
+          document_title: doc.title,
+          provision_ref: prov.provision_ref,
+          chapter: prov.chapter,
+          section: prov.section,
+          title: prov.title,
+          snippet: prov.snippet || doc.description || doc.title,
+          // Stronger than typical bm25 magnitudes so title hits lead the list.
+          relevance: -1000,
+        });
+      }
+    }
+    return rows;
+  } catch {
+    return [];
+  }
 }
 
 /**
