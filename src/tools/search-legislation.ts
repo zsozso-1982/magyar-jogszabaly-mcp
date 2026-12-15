@@ -104,7 +104,9 @@ export async function searchLegislation(
 
     try {
       const rows = db.prepare(sql).all(...params) as SearchLegislationResult[];
-      if (rows.length > 0 || titleHits.length > 0) {
+      // Only stop when FTS itself hit — title matches must not short-circuit
+      // remaining AND/OR/prefix variants that may fill the result set.
+      if (rows.length > 0) {
         queryStrategy = ftsQuery === queryVariants[0] ? 'exact' : 'fallback';
         const merged = deduplicateResults([...titleHits, ...rows], limit);
         return {

@@ -111,4 +111,39 @@ describe('searchLegislation title match for minimum-wage decree', () => {
     expect(result.results[0]?.content).toContain('322 800');
     expect(result.results[0]?.content).toContain('373 200');
   });
+
+  it('keeps trying FTS variants when only the title matches the exact phrase', async () => {
+    // Title contains both words as a phrase; provision content has them non-adjacent
+    // so exact-phrase FTS misses while AND still hits the referring statute.
+    db.prepare(`
+      INSERT INTO legal_documents
+        (id, type, title, short_name, status, issued_date, in_force_date, url, description)
+      VALUES (?, 'statute', ?, ?, 'in_force', '2011-01-01', '2011-01-01', ?, null)
+    `).run(
+      'hu-law-title-only',
+      'Törvény a személyes védelméről',
+      'TitleOnly',
+      'https://example.test/title-only',
+    );
+    db.prepare(`
+      INSERT INTO legal_provisions (document_id, provision_ref, chapter, section, title, content)
+      VALUES (?, 's1', NULL, '1', '1. §', ?)
+    `).run('hu-law-title-only', '1. § Bevezető rendelkezések a törvény hatályáról.');
+
+    db.prepare(`
+      INSERT INTO legal_provisions (document_id, provision_ref, chapter, section, title, content)
+      VALUES (?, 's10', NULL, '10', '10. §', ?)
+    `).run(
+      'hu-law-2012-1-00-00',
+      '10. § A személyes adatok védelméről szóló szabályok a munkaviszonyban is irányadók.',
+    );
+
+    const result = await searchLegislation(db, {
+      query: 'személyes védelméről',
+      limit: 10,
+    });
+
+    expect(result.results.some((r) => r.document_id === 'hu-law-title-only')).toBe(true);
+    expect(result.results.some((r) => r.document_id === 'hu-law-2012-1-00-00' && r.provision_ref === 's10')).toBe(true);
+  });
 });
