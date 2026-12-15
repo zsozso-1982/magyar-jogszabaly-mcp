@@ -1,8 +1,8 @@
 {
-  "description": "Hatályos rendeletek könyvelői, bérszámfejtői és adótanácsadói gyakorlathoz. Az njt.hu keresőjéből válogatva, csak hatályos találatok, 2026-12-14-i állapot. A skipped tömb a tudatosan kihagyott, hatályon kívül vagy rendeletként nem létező tételek. Új tétel: decrees tömbbe egy objektum, majd npm run ingest:decrees.",
+  "description": "Hatályos rendeletek könyvelői, bérszámfejtői és adótanácsadói gyakorlathoz. Az njt.hu keresőjéből válogatva, csak hatályos találatok, 2026-12-15-i állapot. A skipped tömb a tudatosan kihagyott, hatályon kívül vagy rendeletként nem létező tételek. Új tétel: decrees tömbbe egy objektum, majd npm run ingest:decrees.",
   "source": "https://njt.hu",
   "live_portal": "https://njt.jog.gov.hu",
-  "verified_on": "2026-12-14",
+  "verified_on": "2026-12-15",
   "decrees": [
     {
       "njt_id": "2002-93-20-22",
@@ -344,7 +344,7 @@
       "njt_id": "2025-426-20-22",
       "citation": "426/2025. (XII. 23.) Korm. rendelet",
       "title": "a kötelező legkisebb munkabér (minimálbér) és a garantált bérminimum megállapításáról",
-      "reason": "A 2026. évre hatályos minimálbér és garantált bérminimum.",
+      "reason": "A 2026. évre hatályos minimálbér és garantált bérminimum (322 800 / 373 200 Ft). 2026-12-15-én ellenőrizve: nincs még 2027. évi utódrendelet az njt.hu-n.",
       "status": "in_force",
       "category": "munkajog",
       "in_force_from": "2026-01-01"
@@ -778,6 +778,16 @@
       "citation": "703/2021. (XII. 15.) Korm. rendelet",
       "njt_id": "2021-703-20-22",
       "why": "Hatályon kívül. Korábbi minimálbér-rendelet. A hatályos a 426/2025. Korm. rendelet."
+    },
+    {
+      "citation": "508/2023. (XI. 20.) Korm. rendelet",
+      "njt_id": "2023-508-20-22",
+      "why": "Korábbi minimálbér-rendelet; a 2026. évre a 426/2025. Korm. rendelet hatályos."
+    },
+    {
+      "citation": "2027. évi minimálbér Korm. rendelet",
+      "njt_id": null,
+      "why": "2026-12-15-én még nincs közzétéve. Amint megjelenik, a decrees tömbbe kerül."
     },
     {
       "citation": "14/2004. (IV. 19.) FMM rendelet",
